@@ -22,7 +22,7 @@ export default function AcceptInvite() {
   const acceptMutation = trpc.organization.acceptInvite.useMutation({
     onSuccess: async () => {
       await utils.organization.list.invalidate();
-      navigate("/");
+      navigate("/dashboard");
     },
   });
 

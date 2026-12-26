@@ -144,7 +144,7 @@ export default function Admin() {
   };
 
   if (authLoading) return null;
-  if (!user || user.role !== "admin") return <Navigate to="/" replace />;
+  if (!user || user.role !== "admin") return <Navigate to="/dashboard" replace />;
 
   return (
     <div className="h-[calc(100vh-64px)] w-full flex overflow-hidden bg-white select-none">
@@ -154,7 +154,7 @@ export default function Admin() {
 
         {/* Header navigation bar */}
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/")} className="text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100 rounded-lg h-8 w-8 shadow-none">
+          <Button variant="ghost" size="icon" onClick={() => navigate("/dashboard")} className="text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100 rounded-lg h-8 w-8 shadow-none">
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <span className="text-xs text-zinc-400 font-extrabold uppercase tracking-wider">Superadmin Panel</span>
