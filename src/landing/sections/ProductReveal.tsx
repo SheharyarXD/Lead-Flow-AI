@@ -32,13 +32,13 @@ export default function ProductReveal() {
       // The full-screen "scene" layout only exists while this animation does, so without JS, before
       // hydration and with reduced motion the section is a plain stacked layout.
       el.classList.add("is-scene");
-      const tilt = { rotateX: 52, rotateZ: -26, rotateY: 6, scale: 0.66, y: () => window.innerHeight * 0.3 };
+      const tilt = { rotateX: 52, rotateZ: -26, rotateY: 6, scale: 0.66, y: () => window.innerHeight * 0.37 };
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: el, start: "top top", end: "+=160%", scrub: 0.7, pin: ".reveal-pin", anticipatePin: 1, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: el, start: "top top", end: "+=160%", scrub: 0.36, pin: ".reveal-pin", anticipatePin: 1, invalidateOnRefresh: true },
       });
       tl.fromTo(".reveal-stream", { scaleY: 1, opacity: 1 }, { scaleY: 0, opacity: 0, duration: 0.2 }, 0);
-      tl.to(".reveal-copy", { y: -70, opacity: 0, duration: 0.26, ease: "power1.in" }, 0.2);
+      tl.to(".reveal-copy", { y: -70, opacity: 0, duration: 0.18, ease: "power1.in" }, 0.22);
       tl.fromTo(".reveal-frame", tilt, { ...flat, duration: 0.7, ease: "power2.inOut" }, 0.05);
       gsap.utils.toArray<HTMLElement>(".reveal-layer", el).forEach((l) => {
         const z = Number(l.dataset.z);
@@ -46,6 +46,8 @@ export default function ProductReveal() {
       });
       tl.fromTo(".reveal-sweep", { xPercent: -120 }, { xPercent: 120, duration: 0.35 }, 0.62);
       tl.fromTo(".reveal-note", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.08, stagger: 0.06 }, 0.8);
+      tl.to(".reveal-note", { opacity: 0, y: -6, duration: 0.08 }, 1.08);
+      tl.to({}, { duration: 0.12 });
       return () => el.classList.remove("is-scene");
     });
     mm.add(MQ.compact, () => {

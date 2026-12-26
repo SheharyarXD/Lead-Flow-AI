@@ -409,7 +409,8 @@ export function createCoreScene(canvas: HTMLCanvasElement, opts: CoreSceneOption
     dustGroup.rotation.y = t * 0.012;
     for (const r of rings) r.rotation.z += r.userData.speed * dt;
 
-    const lx = 0.6 + pointer.x * 1.6, ly = 0.9 - pointer.y * 1.2;
+    const lx = 0.6 + Math.sin(t * 0.52) * 0.38 + pointer.x * 1.6;
+    const ly = 0.9 + Math.cos(t * 0.37) * 0.22 - pointer.y * 1.2;
     (shellMat.uniforms.uLight.value as Vector3).set(lx, ly, 1.4).normalize();
 
     // Scroll: dolly toward the core as the visitor moves into the story.
@@ -483,7 +484,12 @@ export function createCoreScene(canvas: HTMLCanvasElement, opts: CoreSceneOption
   return {
     setPointer(x, y) { pointer.tx = Math.max(-1, Math.min(1, x)); pointer.ty = Math.max(-1, Math.min(1, y)); },
     setScroll(p) { scroll = Math.max(0, Math.min(1, p)); },
-    setActive(on) { active = on; if (on) last = performance.now(); },
+    setActive(on) {
+      if (active === on) return;
+      active = on;
+      if (on) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      else cancelAnimationFrame(raf);
+    },
     dispose() {
       cancelAnimationFrame(raf);
       ro.disconnect();

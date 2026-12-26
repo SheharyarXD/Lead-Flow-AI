@@ -56,7 +56,7 @@ export default function Industries() {
               type="button"
               id={`ind-tab-${x.id}`}
               aria-selected={k === i}
-              aria-controls={`ind-panel-${x.id}`}
+              aria-controls="industry-panel"
               tabIndex={k === i ? 0 : -1}
               onClick={() => setI(k)}
               onKeyDown={(e) => onKey(e, k)}
@@ -70,16 +70,13 @@ export default function Industries() {
           ))}
         </div>
 
-        <div data-tilt-in="up" className="mt-8 relative min-h-[30rem]">
+        <div data-tilt-in="up" className="mt-8 relative" id="industry-panel" role="tabpanel" tabIndex={0} aria-labelledby={`ind-tab-${ind.id}`}>
           <AnimatePresence mode="wait" initial={false}>
             <m.div
               key={ind.id}
-              id={`ind-panel-${ind.id}`}
-              role="tabpanel"
-              aria-labelledby={`ind-tab-${ind.id}`}
               initial={{ opacity: 0, y: 28, rotateX: -16 }}
               animate={{ opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }}
-              exit={{ opacity: 0, y: -12, rotateX: 10, transition: { duration: 0.22 } }}
+              exit={{ opacity: 0, y: -12, rotateX: 10, transition: { duration: 0.12 } }}
               style={{ transformPerspective: 1400, transformOrigin: "50% 0%" }}
               className="grid lg:grid-cols-[1.05fr_1fr] gap-4 lg:gap-5"
             >

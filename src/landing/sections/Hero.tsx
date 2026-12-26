@@ -6,10 +6,10 @@ import type { CoreSceneApi, Tier } from "../three/coreScene";
 
 // The four stages of the story the hero tells, as the product shows them (fictional customer).
 const CARDS = [
-  { k: "in", label: "Inbound SMS", tone: "mint", title: "(614) 555-0171", body: "Do you do move-out cleans? 3 bed 2 bath, hoping for Saturday.", pos: "left-[-6%] top-[14%] lg:left-[-3%] lg:top-[10%]" },
-  { k: "ai", label: "AI reply · from your knowledge base", tone: "signal", title: "Sent on the same channel", body: "Yes! For a 3 bed / 2 bath most quotes land between $380 and $460…", pos: "right-[-4%] top-[6%] lg:right-[-10%]" },
-  { k: "crm", label: "Customer profile", tone: "mint", title: "New contact saved", body: "Thread linked · activity logged", pos: "left-[-2%] bottom-[16%] lg:left-[-8%]" },
-  { k: "task", label: "Follow-up task", tone: "amber", title: "Follow up with Maria", body: "Due tomorrow · assigned to Dana", pos: "right-[0%] bottom-[8%] lg:right-[-6%]" },
+  { k: "in", label: "Inbound SMS", tone: "indigo", title: "(614) 555-0171", body: "Do you do move-out cleans? 3 bed 2 bath, hoping for Saturday.", pos: "left-[-6%] top-[14%] lg:left-[-3%] lg:top-[10%]" },
+  { k: "ai", label: "AI reply · from your knowledge base", tone: "signal", title: "Sent on the same channel", body: "Yes! For a 3 bed / 2 bath most quotes land between $380 and $460…", pos: "right-[-4%] top-[6%] lg:right-[-2%]" },
+  { k: "crm", label: "Customer profile", tone: "indigo", title: "New contact saved", body: "Thread linked · activity logged", pos: "left-[-2%] bottom-[16%] lg:left-[-2%]" },
+  { k: "task", label: "Follow-up task", tone: "amber", title: "Follow up with Maria", body: "Due tomorrow · assigned to Dana", pos: "right-[0%] bottom-[8%] lg:right-[-2%]" },
 ] as const;
 
 function detectTier(): Tier | null {
@@ -18,7 +18,7 @@ function detectTier(): Tier | null {
   const coarse = window.matchMedia("(pointer: coarse)").matches;
   const mem = nav.deviceMemory ?? 8;
   const cores = nav.hardwareConcurrency ?? 4;
-  if (coarse && (mem < 4 || cores < 6)) return null;
+  if (window.innerWidth < 768 || mem < 4 || cores < 4 || (coarse && cores < 6)) return null;
   if (coarse) return "low";
   if (cores >= 8 && mem >= 8) return "high";
   return "medium";
@@ -27,7 +27,9 @@ function detectTier(): Tier | null {
 function webglAvailable() {
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = c.getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
   } catch {
     return false;
   }
@@ -43,23 +45,28 @@ function HeroCore() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
     let i = 0;
+    const stageEl = stageRef.current!;
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    observer.observe(stageEl);
     const first = requestAnimationFrame(() => setStage(0));
-    const id = window.setInterval(() => { i = (i + 1) % (CARDS.length + 1); setStage(i); }, 2300);
-    return () => { cancelAnimationFrame(first); window.clearInterval(id); };
+    const id = window.setInterval(() => { if (!visible || document.hidden) return; i = (i + 1) % (CARDS.length + 1); setStage(i); }, 2300);
+    return () => { observer.disconnect(); cancelAnimationFrame(first); window.clearInterval(id); };
   }, []);
 
   // WebGL scene: loaded after first paint, only where it will run well.
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const tier = detectTier();
-    if (!tier || !webglAvailable()) return;
+    if (!tier) return;
     const canvas = canvasRef.current!;
     const stageEl = stageRef.current!;
     let api: CoreSceneApi | null = null;
     let disposed = false;
     const cleanups: (() => void)[] = [];
 
-    const start = () =>
+    const start = () => {
+      if (disposed || !webglAvailable() || stageEl.getBoundingClientRect().bottom < 0) return;
       import("../three/coreScene").then(({ createCoreScene }) => {
         if (disposed) return;
         api = createCoreScene(canvas, {
@@ -73,20 +80,28 @@ function HeroCore() {
             const r = stageEl.getBoundingClientRect();
             api?.setPointer((e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2), (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2));
           };
+          const resetPointer = () => api?.setPointer(0, 0);
+          document.documentElement.addEventListener("pointerleave", resetPointer);
+          cleanups.push(() => document.documentElement.removeEventListener("pointerleave", resetPointer));
           window.addEventListener("pointermove", onMove, { passive: true });
           cleanups.push(() => window.removeEventListener("pointermove", onMove));
         }
         // Pause when off-screen or the tab is hidden.
-        const io = new IntersectionObserver(([e]) => api?.setActive(e.isIntersecting && !document.hidden), { threshold: 0 });
+        let visible = true;
+        const io = new IntersectionObserver(([e]) => {
+          visible = e.isIntersecting;
+          api?.setActive(visible && !document.hidden);
+        });
         io.observe(stageEl);
-        const onVis = () => api?.setActive(!document.hidden);
+        const onVis = () => api?.setActive(visible && !document.hidden);
         document.addEventListener("visibilitychange", onVis);
         cleanups.push(() => { io.disconnect(); document.removeEventListener("visibilitychange", onVis); });
         // Scroll: camera dolly as the hero leaves the viewport.
         const { ScrollTrigger } = motion();
         const st = ScrollTrigger.create({ trigger: "#top", start: "top top", end: "bottom top", onUpdate: (self) => api?.setScroll(self.progress) });
         cleanups.push(() => st.kill());
-      });
+      }).catch(() => { if (!disposed) setLive(false); });
+    };
 
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     const idle = w.requestIdleCallback ? w.requestIdleCallback(start, { timeout: 1600 }) : window.setTimeout(start, 700);
@@ -99,14 +114,16 @@ function HeroCore() {
   }, []);
 
   return (
-    <div className="relative mx-auto w-full max-w-[min(74vw,330px)] sm:max-w-[520px] lg:max-w-none">
+    <div className="relative mx-auto w-full max-w-[min(68vw,28svh)] sm:max-w-[min(45svh,460px)] lg:max-w-none">
       <div ref={stageRef} className="core-stage core-mask">
         <img
           src="/landing/core-poster.webp"
+          srcSet="/landing/core-small.webp 560w, /landing/core-poster.webp 1200w"
+          sizes="(max-width: 767px) 260px, 630px"
           alt=""
           width={1200}
           height={1200}
-          fetchPriority="high"
+          loading="lazy" fetchPriority="high"
           decoding="async"
           className={`breathe transition-opacity duration-1000 ${live ? "opacity-0" : "opacity-100"}`}
         />
@@ -144,14 +161,14 @@ export default function Hero() {
           <p className="eyebrow text-[var(--signal)] rise" style={{ ["--d" as string]: "0.05s" }}>
             Customer communication · CRM · Automation
           </p>
-          <h1 id="hero-title" className="display mt-5 text-[clamp(2.9rem,6.7vw,6.4rem)]">
+          <h1 id="hero-title" className="display mt-5 text-[clamp(2.5rem,11vw,3rem)] sm:text-[clamp(2.9rem,6.7vw,6.4rem)]">
             <span className="block rise" style={{ ["--d" as string]: "0.12s" }}>Every conversation.</span>
             <span className="block rise" style={{ ["--d" as string]: "0.22s" }}>
               A new <span className="font-serif-i text-[var(--signal)] text-[1.08em] tracking-[-0.02em]">opportunity.</span>
             </span>
           </h1>
           <p className="mt-6 mx-auto lg:mx-0 max-w-[34rem] text-[1.06rem] sm:text-[1.16rem] leading-relaxed text-[var(--fog-2)] rise" style={{ ["--d" as string]: "0.34s" }}>
-            Bring customer communication, lead management and business automation together in one intelligent workspace.
+            See texts, emails and calls in one workspace. Turn inquiries into leads, draft replies with AI and automate follow-ups.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 rise" style={{ ["--d" as string]: "0.44s" }}>
             <TrialButton to={REGISTER_URL} className="w-full sm:w-auto">
@@ -164,7 +181,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="relative order-1 lg:order-2 fade-in" style={{ ["--d" as string]: "0.1s" }}>
+        <div className="relative order-1 lg:order-2" style={{ ["--d" as string]: "0.1s" }}>
           <HeroCore />
         </div>
       </div>

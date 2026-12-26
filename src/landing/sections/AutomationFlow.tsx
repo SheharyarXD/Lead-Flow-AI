@@ -33,12 +33,12 @@ export default function AutomationFlow() {
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
-          trigger: el, start: "top top", end: "+=130%", scrub: 0.5, pin: ".flow-pin", anticipatePin: 1,
-          onUpdate: (self) => {
-            const p = gsap.utils.clamp(0, 1, (self.progress - 0.05) / 0.85);
-            const idx = p <= 0 ? -1 : Math.min(FLOW.length - 1, Math.floor(p * (FLOW.length - 1) + 0.02));
-            if (idx !== last) { last = idx; setOn(idx); }
-          },
+          trigger: el, start: "center center", end: "+=130%", scrub: 0.5, pin: ".flow-pin", anticipatePin: 1,
+        },
+        onUpdate: () => {
+          const p = gsap.utils.clamp(0, 1, (tl.time() - 0.05) / 0.85);
+          const idx = p <= 0 ? -1 : Math.min(FLOW.length - 1, Math.floor(p * (FLOW.length - 1) + 0.02));
+          if (idx !== last) { last = idx; setOn(idx); }
         },
       });
       tl.to(path, { strokeDashoffset: 0, duration: 0.85 }, 0.05);
@@ -57,7 +57,7 @@ export default function AutomationFlow() {
 
   return (
     <section ref={root} id="how" className="relative bg-[var(--ink-2)] border-y border-[var(--line)]" aria-labelledby="flow-title">
-      <div className="flow-pin relative lg:h-[100svh] overflow-hidden">
+      <div className="flow-pin relative lg:min-h-[100svh] lg:grid lg:items-center overflow-hidden">
         <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-60" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1440 900">
           {[
             "M0 140 H260 V60 H620", "M1440 210 H1180 V330 H900", "M0 760 H180 V690 H520 V820 H760",
@@ -67,7 +67,7 @@ export default function AutomationFlow() {
           ))}
         </svg>
 
-        <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 py-24 lg:py-0 lg:h-full flex flex-col lg:justify-center">
+        <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 py-24 lg:pt-24 lg:pb-14 lg:w-full flex flex-col lg:justify-center">
           <div className="max-w-[46rem]">
             <Eyebrow className="text-[var(--signal)]">Scene 05 · Automation</Eyebrow>
             <h2 id="flow-title" className="h2 mt-5">
@@ -79,7 +79,7 @@ export default function AutomationFlow() {
           </div>
 
           {/* Desktop board */}
-          <div className="hidden lg:block relative mt-14 mb-6 mx-auto w-[min(100%,112vh)] aspect-[1000/400]">
+          <div className="hidden lg:block relative mt-24 mb-14 mx-auto w-[min(92%,1080px)] shrink-0 aspect-[1000/400]">
             <svg viewBox="0 0 1000 400" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
               <path d={D} fill="none" stroke="rgba(228,228,240,0.12)" strokeWidth="1.5" />
               <path className="flow-live" d={D} fill="none" stroke="url(#flowGrad)" strokeWidth="2.5" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 6px rgba(129,140,248,0.8))" }} />
@@ -97,8 +97,8 @@ export default function AutomationFlow() {
                 const lit = i <= on;
                 return (
                   <li key={f.title} className="absolute" style={{ left: `${x / 10}%`, top: `${y / 4}%` }}>
-                    <span className={`absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full border-2 transition-all duration-500 ${lit ? "border-[var(--amber)] bg-[rgba(255,181,71,0.12)] shadow-[0_0_24px_rgba(255,181,71,0.45)]" : "border-[var(--line-2)] bg-[var(--ink-2)]"}`} aria-hidden="true">
-                      <span className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${lit ? "bg-[var(--amber)]" : "bg-[var(--line-2)]"}`} />
+                    <span className={`absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full border-2 transition-all duration-500 ${lit ? "border-[var(--signal)] bg-[rgba(129,140,248,0.12)] shadow-[0_0_24px_rgba(129,140,248,0.45)]" : "border-[var(--line-2)] bg-[var(--ink-2)]"}`} aria-hidden="true">
+                      <span className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${lit ? "bg-[var(--signal)]" : "bg-[var(--line-2)]"}`} />
                     </span>
                     <div className={`absolute -translate-x-1/2 w-[12.5rem] ${top ? "bottom-8" : "top-8"}`}>
                       <div className={`rounded-xl border p-3.5 transition-colors duration-500 ${lit ? "border-[var(--line-2)] bg-white/[0.045]" : "border-[var(--line)] bg-transparent"}`}>
@@ -129,8 +129,8 @@ export default function AutomationFlow() {
                 const lit = i <= on;
                 return (
                   <li key={f.title} className="flow-node-m relative">
-                    <span className={`absolute -left-10 top-1 grid place-items-center w-8 h-8 rounded-full border-2 transition-all duration-500 ${lit ? "border-[var(--amber)] bg-[var(--ink-2)] shadow-[0_0_18px_rgba(255,181,71,0.45)]" : "border-[var(--line-2)] bg-[var(--ink-2)]"}`} aria-hidden="true">
-                      <span className={`w-2 h-2 rounded-full ${lit ? "bg-[var(--amber)]" : "bg-[var(--line-2)]"}`} />
+                    <span className={`absolute -left-10 top-1 grid place-items-center w-8 h-8 rounded-full border-2 transition-all duration-500 ${lit ? "border-[var(--signal)] bg-[var(--ink-2)] shadow-[0_0_18px_rgba(129,140,248,0.45)]" : "border-[var(--line-2)] bg-[var(--ink-2)]"}`} aria-hidden="true">
+                      <span className={`w-2 h-2 rounded-full ${lit ? "bg-[var(--signal)]" : "bg-[var(--line-2)]"}`} />
                     </span>
                     <div className="rounded-xl border border-[var(--line)] bg-white/[0.03] p-4">
                       <div className="flex items-center justify-between gap-2">
@@ -152,7 +152,7 @@ export default function AutomationFlow() {
             </ul>
             <span className="eyebrow !text-[0.64rem] text-[var(--fog)]">Actions</span>
             <ul className="flex flex-wrap gap-1.5">
-              {ACTIONS.map((t) => <li key={t} className="rounded-full border border-[rgba(255,181,71,0.35)] px-2.5 py-1 text-[var(--amber)]">{t}</li>)}
+              {ACTIONS.map((t) => <li key={t} className="rounded-full border border-[rgba(129,140,248,0.35)] px-2.5 py-1 text-[var(--signal)]">{t}</li>)}
             </ul>
           </div>
         </div>

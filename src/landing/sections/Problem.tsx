@@ -36,18 +36,23 @@ export default function Problem() {
       const items = gsap.utils.toArray<HTMLElement>(".problem-item", el);
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: el, start: "top top", end: "+=140%", scrub: 0.6, pin: ".problem-pin", anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: "top top", end: "+=140%", scrub: 0.35, invalidateOnRefresh: true, pin: ".problem-pin", anticipatePin: 1 },
       });
       // Chaos: every fragment drifts on its own path.
       frags.forEach((f, i) => {
-        const r = gsap.utils.random(-1, 1, 0.01, true);
-        tl.fromTo(f, { x: r() * 60, y: r() * 50, rotate: r() * 6 }, { x: r() * 90, y: r() * 70, rotate: r() * 8, duration: 1 }, 0);
+        // Keep the drift inside the stage even at tablet widths.
+        const x = (offset: number) => () =>
+          gsap.utils.clamp(8, f.parentElement!.clientWidth - f.offsetWidth - 8, f.offsetLeft + offset) - f.offsetLeft;
+        const phase = i * 2.4;
+        tl.fromTo(f,
+          { x: x(18 * Math.sin(phase)), y: 8 * Math.cos(phase), rotate: 4 * Math.sin(phase) },
+          { x: x(48 * Math.cos(phase)), y: 26 * Math.sin(phase), rotate: 6 * Math.cos(phase), duration: 1 }, 0);
         // Some messages go stale and slip away.
         if (i % 3 === 1) tl.to(f, { opacity: 0.25, y: "+=40", filter: "blur(1.5px)", duration: 0.35 }, 0.35 + (i % 4) * 0.08);
         if (i % 4 === 2) tl.to(f.querySelector(".stale"), { opacity: 1, duration: 0.1 }, 0.25 + i * 0.03);
       });
       items.forEach((it, i) => {
-        tl.fromTo(it, { opacity: 0.28 }, { opacity: 1, duration: 0.12 }, 0.06 + i * 0.15);
+        tl.fromTo(it, { opacity: 0.92 }, { opacity: 1, duration: 0.12 }, 0.06 + i * 0.15);
         tl.fromTo(it.querySelector(".problem-bar"), { scaleX: 0 }, { scaleX: 1, duration: 0.12 }, 0.06 + i * 0.15);
       });
       // Then everything converges into one point, the workspace, which hands off to the next scene.
@@ -75,8 +80,8 @@ export default function Problem() {
 
   return (
     <section ref={root} id="problem" className="relative bg-[var(--ink)]" aria-labelledby="problem-title">
-      <div className="problem-pin relative lg:h-[100svh] overflow-hidden">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 py-24 lg:py-0 lg:h-full grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16 items-center">
+      <div className="problem-pin relative lg:min-h-[100svh] lg:grid lg:items-center overflow-hidden">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 py-24 lg:pt-20 lg:pb-8 lg:w-full grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16 items-center">
           <div>
             <Eyebrow className="text-[var(--fog)]">Scene 01 · The problem</Eyebrow>
             <h2 id="problem-title" className="h2 mt-5">

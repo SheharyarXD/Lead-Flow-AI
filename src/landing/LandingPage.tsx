@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { LazyMotion, domAnimation } from "framer-motion";
+import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { SplitText } from "gsap/SplitText";
 import "./landing.css";
 import { motion, useIsoLayoutEffect, useSmoothScroll } from "./motion";
@@ -26,7 +26,7 @@ export default function LandingPage() {
     const { gsap, ScrollTrigger } = motion();
     gsap.registerPlugin(SplitText);
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
       const splits = gsap.utils.toArray<HTMLElement>("h2.h2", el).map((h) =>
         SplitText.create(h, {
           type: "lines",
@@ -44,7 +44,7 @@ export default function LandingPage() {
       );
       return () => splits.forEach((s) => s.revert());
     });
-    const refresh = () => ScrollTrigger.refresh();
+    const refresh = () => { if (el.isConnected) ScrollTrigger.refresh(); };
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
     return () => { mm.revert(); window.removeEventListener("load", refresh); };
@@ -69,8 +69,8 @@ export default function LandingPage() {
         const f = FROM[t.dataset.tiltIn ?? "up"] ?? FROM.up;
         gsap.fromTo(
           t,
-          { rotateX: Number(f.rotateX) * k, rotateY: Number(f.rotateY) * k, x: Number(f.x) * k, y: Number(f.y) * k, scale: 1 - (1 - Number(f.scale)) * k, opacity: 0.3, transformOrigin: f.transformOrigin, transformPerspective: 1400 },
-          { rotateX: 0, rotateY: 0, x: 0, y: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: t, start: "top 96%", end: "top 42%", scrub: 0.6 } },
+          { rotateX: Number(f.rotateX) * k, rotateY: Number(f.rotateY) * k, x: Number(f.x) * k, y: Number(f.y) * k, scale: 1 - (1 - Number(f.scale)) * k, opacity: 0.94, transformOrigin: f.transformOrigin, transformPerspective: 1400 },
+          { rotateX: 0, rotateY: 0, x: 0, y: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: t, start: "top 96%", end: "top 60%", scrub: 0.32 } },
         );
       });
     });
@@ -80,12 +80,12 @@ export default function LandingPage() {
   // Honour a hash on first load (e.g. /#pricing) once the layout, pins included, is ready.
   useEffect(() => {
     if (!location.hash) return;
-    const id = window.setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 300);
+    const id = window.setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 300);
     return () => window.clearTimeout(id);
   }, []);
 
   return (
-    <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation} strict>
       <div ref={root} className="lf min-h-screen">
         <a href="#main" className="skip-link">Skip to content</a>
         <Nav />
@@ -103,6 +103,6 @@ export default function LandingPage() {
         </main>
         <Footer />
       </div>
-    </LazyMotion>
+    </LazyMotion></MotionConfig>
   );
 }

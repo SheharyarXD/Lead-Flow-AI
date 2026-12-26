@@ -78,7 +78,7 @@ export default function Workspace() {
                   onKeyDown={(e) => onKey(e, i)}
                   className={`group snap-start shrink-0 flex items-center gap-3 text-left rounded-xl px-3.5 py-2.5 lg:py-3 transition-colors border ${on ? "bg-white/[0.06] border-[var(--line-2)] text-[var(--snow)]" : "border-transparent text-[var(--fog)] hover:text-[var(--snow)] hover:bg-white/[0.03]"}`}
                 >
-                  <span className={`font-mono text-[0.7rem] ${on ? "text-[var(--signal)]" : "text-[var(--fog)] opacity-70"}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`font-mono text-[0.7rem] ${on ? "text-[var(--signal)]" : "text-[var(--fog)]"}`}>{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-[0.95rem] whitespace-nowrap">{md.name}</span>
                   {on && <span className="hidden lg:block ml-auto w-1.5 h-1.5 rounded-full bg-[var(--signal)]" aria-hidden="true" />}
                 </button>
@@ -91,14 +91,14 @@ export default function Workspace() {
             <div data-tilt-in="up" className="[perspective:1600px]" onPointerMove={onMove} onPointerLeave={onLeave}>
               <m.div style={{ rotateX: rx, rotateY: ry }} className="shot-frame">
                 <BrowserBar path={PATHS[mod.id]} />
-                <div className="relative aspect-[2400/1672] bg-[#fcfcfd]">
+                <div className="relative [perspective:1400px] aspect-[2400/1672] bg-[#fcfcfd]">
                   <AnimatePresence initial={false} mode="sync">
                     <m.div
                       key={mod.id}
                       className="absolute inset-0"
-                      initial={{ opacity: 0, scale: 1.015, filter: "blur(6px)" }}
-                      animate={{ opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } }}
-                      exit={{ opacity: 0, transition: { duration: 0.35 } }}
+                      initial={{ opacity: 0, scale: 0.97, rotateY: -8, x: 16 }}
+                      animate={{ opacity: 1, scale: 1, rotateY: 0, x: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } }}
+                      exit={{ opacity: 0, transition: { duration: 0.18 } }}
                     >
                       <Shot name={mod.shot} alt={mod.alt} sizes="(min-width: 1360px) 980px, (min-width: 1024px) 70vw, 94vw" className="!h-full object-cover object-left-top" />
                     </m.div>

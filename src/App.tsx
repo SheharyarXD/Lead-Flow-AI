@@ -1,5 +1,5 @@
-import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
-import { Routes, Route } from "react-router";
+import { useLayoutEffect, lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
+import { useLocation, Routes, Route } from "react-router";
 import { Toaster } from "@/components/ui/sonner";
 import LandingRoute from "./landing/LandingRoute";
 
@@ -41,6 +41,11 @@ function page(C: LazyExoticComponent<ComponentType>) {
 }
 
 export default function App() {
+  const { pathname, search } = useLocation();
+  useLayoutEffect(() => {
+    window.dispatchEvent(new Event("leadflow:route"));
+  }, [pathname, search]);
+
   return (
     <>
       <Toaster position="top-right" richColors />

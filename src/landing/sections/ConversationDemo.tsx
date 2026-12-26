@@ -28,7 +28,7 @@ export default function ConversationDemo() {
     const reset = requestAnimationFrame(() => setStep(0));
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !seen.current) { seen.current = true; setRun((r) => r + 1); }
-    }, { threshold: 0.35 });
+    }, { threshold: 0.12 });
     if (stageRef.current) io.observe(stageRef.current);
     return () => { cancelAnimationFrame(reset); io.disconnect(); };
   }, []);
@@ -68,13 +68,12 @@ export default function ConversationDemo() {
             Pick a message to see what LeadFlow does with it. This is an illustrative walkthrough of the product's behaviour: nothing is sent and no AI is called from this page.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2" role="radiogroup" aria-label="Example message">
+          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Example message">
             {DEMO_SCENARIOS.map((sc, i) => (
               <button
                 key={sc.id}
                 type="button"
-                role="radio"
-                aria-checked={i === sIdx}
+                aria-pressed={i === sIdx}
                 onClick={() => choose(i)}
                 className={`h-10 px-4 rounded-full text-[0.88rem] font-medium border transition-colors ${i === sIdx ? "bg-[var(--paper-ink)] text-[var(--paper)] border-[var(--paper-ink)]" : "border-[rgba(9,9,11,0.16)] text-[var(--paper-ink)] hover:border-[rgba(9,9,11,0.4)]"}`}
               >
@@ -87,7 +86,7 @@ export default function ConversationDemo() {
             {DEMO_STEPS.map((st, i) => {
               const state = i < step - 1 ? "done" : i === step - 1 ? "active" : "pending";
               return (
-                <li key={st.key} className={`relative grid grid-cols-[2rem_1fr] gap-x-3 py-3 transition-opacity duration-500 ${state === "pending" ? "opacity-45" : "opacity-100"}`}>
+                <li key={st.key} className={`relative grid grid-cols-[2rem_1fr] gap-x-3 py-3 transition-opacity duration-500 ${state === "pending" ? "opacity-95" : "opacity-100"}`}>
                   <span className={`mt-0.5 grid place-items-center w-7 h-7 rounded-full border text-[0.7rem] font-mono transition-colors duration-500 ${state === "pending" ? "border-[rgba(9,9,11,0.2)] text-[var(--paper-fog)]" : "border-[var(--signal-deep)] bg-[var(--signal-deep)] text-white"}`} aria-hidden="true">
                     {i + 1}
                   </span>
@@ -102,10 +101,18 @@ export default function ConversationDemo() {
               );
             })}
           </ol>
-          <button type="button" onClick={() => choose(sIdx)} className="btn-ghost mt-6 !h-10 !text-[0.88rem]">
+          <button type="button" onClick={() => choose(sIdx)} className="motion-reduce:hidden btn-ghost mt-6 !h-10 !text-[0.88rem]">
             <svg viewBox="0 0 16 16" className="w-4 h-4" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8M2.6 2.5v2.2h2.2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             Replay
           </button>
+          {step < DEMO_STEPS.length && (
+            <button type="button" className="btn-ghost mt-6 ml-2 !h-10 !text-[0.88rem]" onClick={() => {
+              seen.current = true;
+              setRun(0);
+              setTyping(false);
+              setStep(DEMO_STEPS.length);
+            }}>Show result</button>
+          )}
           <p className="sr-only" aria-live="polite">{step > 0 && step <= DEMO_STEPS.length ? `Step ${step} of ${DEMO_STEPS.length}: ${current.title}` : ""}</p>
         </div>
 
@@ -120,14 +127,14 @@ export default function ConversationDemo() {
             </span>
           </div>
 
-          <div className="relative grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] gap-5 lg:gap-7 items-start">
+          <div className="relative grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] gap-5 lg:gap-7 items-start">
             {/* Customer's phone */}
-            <div className="mx-auto w-full max-w-[17rem] rounded-[2.2rem] border border-[var(--line-2)] bg-[#111113] p-2.5 shadow-2xl" aria-label="Customer's phone">
+            <div className="mx-auto w-full max-w-[17rem] rounded-[2.2rem] border border-[var(--line-2)] bg-[#111113] p-2.5 shadow-2xl" role="group" aria-label="Customer's phone">
               <div className="rounded-[1.75rem] bg-[#f6f6f4] text-[#101413] min-h-[17rem] md:min-h-[25rem] flex flex-col overflow-hidden">
                 <div className="px-4 pt-4 pb-3 text-center border-b border-black/5">
                   <div className="mx-auto w-9 h-9 rounded-full bg-[#e0e7ff] grid place-items-center text-[0.7rem] font-semibold">SL</div>
                   <p className="mt-1.5 text-[0.75rem] font-semibold">Sparrow Lane Cleaning</p>
-                  <p className="text-[0.62rem] text-black/45">Text message · (614) 555-0142</p>
+                  <p className="text-[0.62rem] text-zinc-600">Text message · (614) 555-0142</p>
                 </div>
                 <div className="flex-1 p-3 space-y-2 text-[0.8rem] leading-snug">
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -137,7 +144,7 @@ export default function ConversationDemo() {
                       </m.div>
                     )}
                     {step >= 3 && typing && (
-                      <m.div key="typing" {...card} className="max-w-[40%] rounded-2xl rounded-bl-md bg-[#e4e6e3] px-3 py-2.5 flex gap-1" aria-label="Typing">
+                      <m.div key="typing" {...card} className="max-w-[40%] rounded-2xl rounded-bl-md bg-[#e4e6e3] px-3 py-2.5 flex gap-1" role="status" aria-label="Typing">
                         {[0, 1, 2].map((d) => (
                           <m.span key={d} className="w-1.5 h-1.5 rounded-full bg-black/40" animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1, repeat: Infinity, delay: d * 0.15 }} />
                         ))}
@@ -154,16 +161,16 @@ export default function ConversationDemo() {
             </div>
 
             {/* LeadFlow side */}
-            <div className="space-y-3 min-h-[29rem] md:min-h-[25rem]" aria-label="What LeadFlow does">
+            <div className="space-y-3 min-h-[34rem] md:min-h-[37rem]" role="group" aria-label="What LeadFlow does">
               <AnimatePresence mode="popLayout" initial={false}>
                 {step >= 1 && (
                   <m.div key={`a-${s.id}`} {...card} className="rounded-2xl bg-white text-[#18181b] p-4 shadow-lg">
                     <div className="flex items-center justify-between">
                       <span className="text-[0.66rem] font-bold uppercase tracking-wider text-indigo-600">Inbox · new SMS</span>
-                      <span className="text-[0.66rem] text-zinc-400">just now</span>
+                      <span className="text-[0.66rem] text-zinc-600">just now</span>
                     </div>
                     <p className="mt-1.5 text-[0.82rem] font-semibold">{s.phone}</p>
-                    <p className="text-[0.8rem] text-zinc-500 truncate">{s.question}</p>
+                    <p className="text-[0.8rem] text-zinc-600 truncate">{s.question}</p>
                   </m.div>
                 )}
                 {step >= 2 && (
@@ -173,17 +180,17 @@ export default function ConversationDemo() {
                     </span>
                     <div className="min-w-0">
                       <p className="text-[0.82rem] font-semibold">{s.known ? `Matched: ${s.customerName}` : "New contact saved"}</p>
-                      <p className="text-[0.76rem] text-zinc-500">{s.known ? "Existing customer profile · history attached" : `${s.phone} · source: SMS`}</p>
+                      <p className="text-[0.76rem] text-zinc-600">{s.known ? "Existing customer profile · history attached" : `${s.phone} · source: SMS`}</p>
                     </div>
                   </m.div>
                 )}
                 {step >= 3 && (
                   <m.div key={`c-${s.id}`} {...card} className="rounded-2xl bg-white text-[#18181b] p-4 shadow-lg">
                     <div className="flex items-center justify-between">
-                      <span className="text-[0.66rem] font-bold uppercase tracking-wider text-zinc-500">Knowledge base · {s.kbTitle}</span>
-                      <span className={`text-[0.66rem] font-semibold ${replyShown ? "text-emerald-600" : "text-zinc-400"}`}>{replyShown ? "Reply sent · SMS" : "Writing reply…"}</span>
+                      <span className="text-[0.66rem] font-bold uppercase tracking-wider text-zinc-600">Knowledge base · {s.kbTitle}</span>
+                      <span className={`text-[0.66rem] font-semibold ${replyShown ? "text-indigo-600" : "text-zinc-600"}`}>{replyShown ? "Reply sent · SMS" : "Writing reply…"}</span>
                     </div>
-                    <p className="mt-2 text-[0.8rem] text-zinc-600 border-l-2 border-emerald-500 pl-2.5 bg-emerald-50/60 py-1.5 rounded-r">{s.kbSnippet}</p>
+                    <p className="mt-2 text-[0.8rem] text-zinc-600 border-l-2 border-indigo-500 pl-2.5 bg-indigo-50/60 py-1.5 rounded-r">{s.kbSnippet}</p>
                   </m.div>
                 )}
                 {step >= 4 && (
@@ -193,7 +200,7 @@ export default function ConversationDemo() {
                       <span className="text-[0.66rem] font-semibold rounded-md bg-zinc-100 text-zinc-600 px-1.5 py-0.5">SMS</span>
                       <span className="text-[0.66rem] font-semibold rounded-md bg-zinc-100 text-zinc-600 px-1.5 py-0.5">Open</span>
                     </div>
-                    <ul className="mt-2.5 space-y-1 text-[0.76rem] text-zinc-500">
+                    <ul className="mt-2.5 space-y-1 text-[0.76rem] text-zinc-600">
                       <li>• Received SMS from {s.known ? s.customerName.split(" ")[0] : s.phone}</li>
                       <li>• AI automatically responded</li>
                     </ul>

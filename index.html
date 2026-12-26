@@ -59,8 +59,34 @@
         }
       }
     </script>
-    <noscript><style>.lf header{background:rgba(9,9,11,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}</style></noscript>
+    <noscript><style>.lf [role="tablist"],.lf #demo button,.lf header button{display:none}.lf header{background:rgba(9,9,11,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}</style></noscript>
     <!--/landing-head-->
+    <script>
+      // Keep one set of marketing tags across direct loads and client-side navigation.
+      (() => {
+        const title = document.title
+        const marketing = [...document.head.querySelectorAll(
+          'link[rel="canonical"],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]'
+        )]
+        const robots = document.createElement('meta')
+        robots.name = 'robots'
+        robots.content = 'noindex, nofollow'
+        function updateHead() {
+          if (location.pathname === '/') {
+            robots.remove()
+            for (const tag of marketing) if (!tag.isConnected) document.head.append(tag)
+            document.title = title
+          } else {
+            for (const tag of marketing) tag.remove()
+            if (!robots.isConnected) document.head.append(robots)
+            const login = new URLSearchParams(location.search).get('mode') === 'register' ? 'Register' : 'Sign in'
+            document.title = location.pathname === '/login' ? login + ' | LeadFlow AI' : 'LeadFlow AI'
+          }
+        }
+        updateHead()
+        window.addEventListener('leadflow:route', updateHead)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

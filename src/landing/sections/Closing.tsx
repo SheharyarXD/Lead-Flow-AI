@@ -16,7 +16,7 @@ export function FinalCta() {
         <p className="mt-6 mx-auto max-w-[36rem] text-[1.08rem] text-[var(--fog-2)] leading-relaxed">
           Set up your business in minutes and answer the next inquiry from one workspace.
         </p>
-        <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div data-tilt-in="up" className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
           <TrialButton to={REGISTER_URL} className="w-full sm:w-auto">
             Start your {PLAN.trialDays}-day free trial <Arrow />
           </TrialButton>

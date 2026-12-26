@@ -93,7 +93,7 @@
   transition: box-shadow 0.4s var(--ease-out), background-color 0.3s;
   will-change: transform;
 }
-.lf .btn-primary:hover { background: #a2ff7a; box-shadow: 0 0 0 1px rgba(129,140,248, 0.6), 0 16px 60px -10px rgba(129,140,248, 0.75); }
+.lf .btn-primary:hover { background: #4338ca; box-shadow: 0 0 0 1px rgba(129,140,248, 0.6), 0 16px 60px -10px rgba(129,140,248, 0.75); }
 .lf .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
   height: 3.25rem; padding: 0 1.35rem; border-radius: 999px;
@@ -129,7 +129,7 @@
 .lf .on-paper .shot-frame { box-shadow: 0 0 0 1px rgba(9,9,11, 0.08), 0 30px 80px -30px rgba(9,9,11, 0.35); }
 .lf .shot-bar {
   display: flex; align-items: center; gap: 0.5rem; height: 2.1rem; padding: 0 0.9rem;
-  background: #f4f4f6; border-bottom: 1px solid #e6e6ea; color: #8a8a94; font-size: 0.72rem;
+  background: #f4f4f6; border-bottom: 1px solid #e6e6ea; color: #62626b; font-size: 0.72rem;
 }
 .lf .shot-bar i { width: 0.55rem; height: 0.55rem; border-radius: 99px; background: #d9d9de; display: block; }
 
@@ -163,7 +163,7 @@
 
 /* Hero signal cards */
 .lf .sig-card {
-  position: absolute; width: max-content; max-width: 15.5rem;
+  position: absolute; width: max-content; max-width: min(15.5rem, 48%);
   padding: 0.7rem 0.85rem; border-radius: 12px;
   background: rgba(15,15,19, 0.72); border: 1px solid var(--line-2);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -216,4 +216,11 @@
   .lf .float, .lf .breathe, .lf .pulse-dot, .lf .scroll-line, .lf .trace { animation: none; }
   .lf .core-canvas { transition: none; }
   .lf details.faq::details-content { transition: none; }
+}
+
+.lf .reveal-note { display: none; }
+.lf .is-scene .reveal-note { display: flex; }
+.lf .btn-primary svg { transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lf .btn-primary:hover svg { transform: translateX(3px); }
 }

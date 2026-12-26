@@ -48,9 +48,9 @@ if (mainEntry) js.delete(mainEntry.file);
 const preloads = [
   ...[...js].map((f) => ({ rel: "modulepreload", crossorigin: "", href: `/${f}` })),
   { rel: "preload", href: "/landing/fonts/geist-latin-wght-normal.woff2", as: "font", type: "font/woff2", crossorigin: "" },
-  { rel: "preload", href: "/landing/core-poster.webp", as: "image", type: "image/webp", fetchpriority: "high" },
+  { rel: "preload", href: "/landing/core-poster.webp", imagesrcset: "/landing/core-small.webp 560w, /landing/core-poster.webp 1200w", imagesizes: "(max-width: 767px) 260px, 630px", as: "image", type: "image/webp", fetchpriority: "high" },
 ];
-const routeScript = `(function(){var d=document,h=d.head;if(location.pathname!=="/"){d.documentElement.setAttribute("data-app","");var m=d.createElement("meta");m.name="robots";m.content="noindex, nofollow";h.appendChild(m);return}${JSON.stringify(preloads)}.forEach(function(a){var l=d.createElement("link");for(var k in a)l.setAttribute(k,a[k]);h.appendChild(l)})})();`;
+const routeScript = `(function(){var d=document,h=d.head;if(location.pathname!=="/"){d.documentElement.setAttribute("data-app","");return}${JSON.stringify(preloads)}.forEach(function(a){var l=d.createElement("link");for(var k in a)l.setAttribute(k,a[k]);h.appendChild(l)})})();`;
 const head = [
   `<script>${routeScript}</script>`,
   "<style>html:not([data-app]),html:not([data-app]) body{background:#09090b}html[data-app] #root>*{display:none!important}</style>",
