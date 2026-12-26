@@ -9,7 +9,7 @@ export default function LandingRoute() {
   // eslint-disable-next-line react-hooks/static-components
   if (Loaded) return <Loaded />;
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#060807]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#09090b]" />}>
       <LazyLanding />
     </Suspense>
   );

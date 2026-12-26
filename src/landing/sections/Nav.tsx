@@ -46,7 +46,7 @@ export default function Nav() {
     <header
       data-tone={light ? "light" : "dark"}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,color] duration-500 border-b ${
-        light ? "bg-[rgba(242,240,233,0.8)] backdrop-blur-xl border-[rgba(6,8,7,0.08)] text-[var(--ink)]" : scrolled || open ? "bg-[rgba(6,8,7,0.72)] backdrop-blur-xl border-[var(--line)]" : "bg-transparent border-transparent"
+        light ? "bg-[rgba(244,244,245,0.8)] backdrop-blur-xl border-[rgba(9,9,11,0.08)] text-[var(--ink)]" : scrolled || open ? "bg-[rgba(9,9,11,0.72)] backdrop-blur-xl border-[var(--line)]" : "bg-transparent border-transparent"
       }`}
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
@@ -56,19 +56,19 @@ export default function Nav() {
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1 text-[0.9rem]">
             {LINKS.map(([l, h]) => (
-              <li key={h}><HashLink href={h} className={`px-3 py-2 rounded-full transition-colors ${light ? "text-[#434b46] hover:text-[var(--ink)]" : "text-[var(--fog-2)] hover:text-[var(--snow)]"}`}>{l}</HashLink></li>
+              <li key={h}><HashLink href={h} className={`px-3 py-2 rounded-full transition-colors ${light ? "text-[#3f3f46] hover:text-[var(--ink)]" : "text-[var(--fog-2)] hover:text-[var(--snow)]"}`}>{l}</HashLink></li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link to={LOGIN_URL} className={`hidden sm:inline-flex h-10 items-center px-4 rounded-full text-[0.9rem] transition-colors ${light ? "text-[#434b46] hover:text-[var(--ink)]" : "text-[var(--fog-2)] hover:text-[var(--snow)]"}`}>Sign in</Link>
+          <Link to={LOGIN_URL} className={`hidden sm:inline-flex h-10 items-center px-4 rounded-full text-[0.9rem] transition-colors ${light ? "text-[#3f3f46] hover:text-[var(--ink)]" : "text-[var(--fog-2)] hover:text-[var(--snow)]"}`}>Sign in</Link>
           <Link to={REGISTER_URL} className={`hidden sm:inline-flex h-10 items-center gap-2 px-4 rounded-full text-[0.9rem] font-medium transition-colors ${light ? "bg-[var(--ink)] text-[var(--paper)] hover:bg-black" : "bg-[var(--snow)] text-[var(--ink)] hover:bg-white"}`}>
             Start free trial <Arrow className="w-3.5 h-3.5" />
           </Link>
           <button
             ref={menuBtn}
             type="button"
-            className={`lg:hidden grid place-items-center w-10 h-10 rounded-full border transition-colors ${light ? "border-[rgba(6,8,7,0.18)]" : "border-[var(--line-2)]"}`}
+            className={`lg:hidden grid place-items-center w-10 h-10 rounded-full border transition-colors ${light ? "border-[rgba(9,9,11,0.18)]" : "border-[var(--line-2)]"}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}

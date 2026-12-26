@@ -60,7 +60,7 @@ export default function Industries() {
               tabIndex={k === i ? 0 : -1}
               onClick={() => setI(k)}
               onKeyDown={(e) => onKey(e, k)}
-              className={`shrink-0 inline-flex items-center gap-2 h-11 pl-2 pr-4 rounded-full border text-[0.9rem] font-medium transition-colors ${k === i ? "bg-[var(--paper-ink)] text-[var(--paper)] border-[var(--paper-ink)]" : "border-[rgba(13,18,16,0.14)] hover:border-[rgba(13,18,16,0.4)]"}`}
+              className={`shrink-0 inline-flex items-center gap-2 h-11 pl-2 pr-4 rounded-full border text-[0.9rem] font-medium transition-colors ${k === i ? "bg-[var(--paper-ink)] text-[var(--paper)] border-[var(--paper-ink)]" : "border-[rgba(9,9,11,0.14)] hover:border-[rgba(9,9,11,0.4)]"}`}
             >
               <span className={`grid place-items-center w-7 h-7 rounded-full ${k === i ? "bg-white/10" : "bg-[var(--paper-2)]"}`}>
                 <Glyph kind={x.glyph} className="w-5 h-5" />
@@ -97,7 +97,7 @@ export default function Industries() {
               </div>
 
               {/* How LeadFlow helps */}
-              <div className="rounded-[24px] bg-white border border-[rgba(13,18,16,0.08)] p-6 sm:p-8 flex flex-col">
+              <div className="rounded-[24px] bg-white border border-[rgba(9,9,11,0.08)] p-6 sm:p-8 flex flex-col">
                 <h3 className="text-[1.2rem] font-medium tracking-[-0.02em]">How LeadFlow handles it</h3>
                 <ol className="mt-5 space-y-4">
                   {ind.steps.map((st, n) => (

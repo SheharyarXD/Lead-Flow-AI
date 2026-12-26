@@ -16,10 +16,7 @@ export function serveStaticFiles(app: App) {
     if (!accept.includes("text/html")) {
       return c.json({ error: "Not Found" }, 404);
     }
-    // index.html holds the prerendered public landing page (served for "/" by serveStatic).
-    // Every other client route gets the plain app shell written by scripts/prerender.mjs.
-    const shellPath = path.resolve(distPath, "app.html");
-    const indexPath = fs.existsSync(shellPath) ? shellPath : path.resolve(distPath, "index.html");
+    const indexPath = path.resolve(distPath, "index.html");
     const content = fs.readFileSync(indexPath, "utf-8");
     return c.html(content);
   });

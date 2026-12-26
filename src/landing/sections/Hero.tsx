@@ -116,7 +116,7 @@ function HeroCore() {
         {CARDS.map((c, i) => (
           <div key={c.k} className={`sig-card hidden sm:block ${c.pos}`} data-on={stage === -1 || stage === i || stage === CARDS.length ? "true" : "false"}>
             <div className="flex items-center gap-2 mb-1">
-              <span className={`w-1.5 h-1.5 rounded-full ${c.tone === "amber" ? "bg-[var(--amber)]" : c.tone === "signal" ? "bg-[var(--signal)]" : "bg-[#c8ffe0]"}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${c.tone === "amber" ? "bg-[var(--amber)]" : c.tone === "signal" ? "bg-[var(--signal)]" : "bg-[#c7d2fe]"}`} />
               <span className="eyebrow !text-[0.62rem] text-[var(--fog)]">{c.label}</span>
             </div>
             <p className="text-[var(--snow)] font-medium text-[0.82rem]">{c.title}</p>
@@ -134,8 +134,8 @@ export default function Hero() {
       {/* Atmosphere */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute inset-0 hairline-grid [mask-image:radial-gradient(ellipse_at_70%_40%,#000_10%,transparent_65%)]" />
-        <div className="absolute left-1/2 -bottom-[30%] w-[140%] h-[70%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgba(61,220,106,0.22),transparent)] blur-2xl" />
-        <div className="absolute right-[-10%] top-[10%] w-[60%] h-[70%] bg-[radial-gradient(closest-side,rgba(140,255,90,0.08),transparent)]" />
+        <div className="absolute left-1/2 -bottom-[30%] w-[140%] h-[70%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgba(99,102,241,0.22),transparent)] blur-2xl" />
+        <div className="absolute right-[-10%] top-[10%] w-[60%] h-[70%] bg-[radial-gradient(closest-side,rgba(129,140,248,0.08),transparent)]" />
         <div className="absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-b from-transparent to-[var(--ink)]" />
       </div>
 

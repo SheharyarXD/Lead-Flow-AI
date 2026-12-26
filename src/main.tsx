@@ -18,11 +18,14 @@ const app = (
 )
 
 // "/" is served prerendered (scripts/prerender.mjs): load the landing chunk, then hydrate the
-// existing markup. Every other route is served the empty app shell and renders normally.
+// existing markup. The server sends the same file for every other route, where an inline script
+// has hidden that markup: clear it and render the app normally.
 if (window.location.pathname === '/' && container.firstElementChild) {
   preloadLanding()
     .then(() => hydrateRoot(container, app))
     .catch(() => createRoot(container).render(app))
 } else {
+  container.replaceChildren()
+  document.documentElement.removeAttribute('data-app')
   createRoot(container).render(app)
 }

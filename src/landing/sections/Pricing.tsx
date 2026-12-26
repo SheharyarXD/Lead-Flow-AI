@@ -12,7 +12,7 @@ export default function Pricing() {
   return (
     <section id="pricing" className="relative bg-[var(--ink)] overflow-hidden" aria-labelledby="pricing-title">
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute left-[62%] top-[45%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] max-w-[140vw] bg-[radial-gradient(closest-side,rgba(140,255,90,0.13),transparent)]" />
+        <div className="absolute left-[62%] top-[45%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] max-w-[140vw] bg-[radial-gradient(closest-side,rgba(129,140,248,0.13),transparent)]" />
         <div className="absolute inset-0 hairline-grid opacity-50 [mask-image:radial-gradient(ellipse_at_60%_50%,#000,transparent_70%)]" />
       </div>
       <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 py-24 lg:py-32 grid lg:grid-cols-[1fr_1.05fr] gap-14 lg:gap-20 items-center">
@@ -38,11 +38,11 @@ export default function Pricing() {
         </div>
 
         <div className="relative">
-          <div className="absolute -inset-px rounded-[30px] bg-gradient-to-b from-[rgba(140,255,90,0.55)] via-[rgba(140,255,90,0.08)] to-[rgba(255,255,255,0.06)]" aria-hidden="true" />
+          <div className="absolute -inset-px rounded-[30px] bg-gradient-to-b from-[rgba(129,140,248,0.55)] via-[rgba(129,140,248,0.08)] to-[rgba(255,255,255,0.06)]" aria-hidden="true" />
           <div className="relative rounded-[29px] bg-[linear-gradient(180deg,#0f1512,#090c0b)] p-7 sm:p-10">
             <div className="flex items-center justify-between gap-4">
               <h3 className="text-[1.35rem] font-medium tracking-[-0.03em]">{PLAN.name}</h3>
-              <span className="rounded-full bg-[rgba(140,255,90,0.12)] text-[var(--signal)] text-[0.74rem] font-medium px-3 py-1">First {PLAN.trialDays} days free</span>
+              <span className="rounded-full bg-[rgba(129,140,248,0.12)] text-[var(--signal)] text-[0.74rem] font-medium px-3 py-1">First {PLAN.trialDays} days free</span>
             </div>
             <div className="mt-6 flex items-end gap-2">
               <span className="text-[4.5rem] sm:text-[5.5rem] leading-[0.85] font-medium tracking-[-0.05em]">${PLAN.priceUsd}</span>

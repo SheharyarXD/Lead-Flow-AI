@@ -59,7 +59,7 @@ export default function ProductReveal() {
       <div className="reveal-pin relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[110%] h-[90%] bg-[radial-gradient(closest-side,rgba(40,120,255,0.10),transparent)]" />
-          <div className="absolute left-1/2 top-[60%] -translate-x-1/2 -translate-y-1/2 w-[70%] h-[60%] bg-[radial-gradient(closest-side,rgba(140,255,90,0.10),transparent)]" />
+          <div className="absolute left-1/2 top-[60%] -translate-x-1/2 -translate-y-1/2 w-[70%] h-[60%] bg-[radial-gradient(closest-side,rgba(129,140,248,0.10),transparent)]" />
         </div>
         {/* Continues the line the problem scene ends on (same x as the centre of its stage). */}
         <span className="reveal-stream absolute top-0 w-px h-[26vh] origin-top bg-gradient-to-b from-[var(--signal)] to-transparent" style={{ left: "min(calc(72.5% + 3.2px), calc(50% + 309.2px))" }} aria-hidden="true" />
@@ -77,7 +77,7 @@ export default function ProductReveal() {
 
           <div className="reveal-stage mt-10 lg:mt-12 [perspective:2200px] w-full max-w-[1120px] mx-auto">
             <div className="reveal-frame relative [transform-style:preserve-3d] will-change-transform origin-center">
-              <div className="reveal-shell relative rounded-[14px] bg-[#fcfcfd] [transform-style:preserve-3d] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_50px_140px_-30px_rgba(0,0,0,0.85),0_0_90px_-20px_rgba(140,255,90,0.14)]">
+              <div className="reveal-shell relative rounded-[14px] bg-[#fcfcfd] [transform-style:preserve-3d] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_50px_140px_-30px_rgba(0,0,0,0.85),0_0_90px_-20px_rgba(129,140,248,0.14)]">
                 <div className="rounded-t-[14px] overflow-hidden"><BrowserBar path="/dashboard" /></div>
                 <div className="relative [transform-style:preserve-3d]">
                   <Shot
@@ -101,12 +101,12 @@ export default function ProductReveal() {
                     );
                   })}
                   <div className="absolute inset-0 overflow-hidden rounded-b-[14px] pointer-events-none" style={{ transform: "translateZ(1px)" }} aria-hidden="true">
-                    <div className="reveal-sweep hidden lg:block absolute inset-y-0 w-[30%] bg-gradient-to-r from-transparent via-[rgba(140,255,90,0.14)] to-transparent" />
+                    <div className="reveal-sweep hidden lg:block absolute inset-y-0 w-[30%] bg-gradient-to-r from-transparent via-[rgba(129,140,248,0.14)] to-transparent" />
                   </div>
                 </div>
               </div>
               {NOTES.map((n) => (
-                <span key={n.text} className="reveal-note hidden lg:flex absolute items-center gap-2 rounded-full bg-[rgba(6,8,7,0.92)] backdrop-blur-md border border-[var(--line-2)] px-3 py-1.5 text-[0.75rem] text-[var(--snow)] shadow-xl" style={n.style}>
+                <span key={n.text} className="reveal-note hidden lg:flex absolute items-center gap-2 rounded-full bg-[rgba(9,9,11,0.92)] backdrop-blur-md border border-[var(--line-2)] px-3 py-1.5 text-[0.75rem] text-[var(--snow)] shadow-xl" style={n.style}>
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal)]" aria-hidden="true" />
                   {n.text}
                 </span>

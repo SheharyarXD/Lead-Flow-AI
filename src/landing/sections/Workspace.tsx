@@ -39,7 +39,7 @@ export default function Workspace() {
   return (
     <section id="workspace" className="relative bg-[var(--ink)] overflow-hidden" aria-labelledby="workspace-title">
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute right-[-15%] top-[20%] w-[70%] h-[70%] bg-[radial-gradient(closest-side,rgba(140,255,90,0.07),transparent)]" />
+        <div className="absolute right-[-15%] top-[20%] w-[70%] h-[70%] bg-[radial-gradient(closest-side,rgba(129,140,248,0.07),transparent)]" />
       </div>
       <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 py-24 lg:py-32">
         <div className="max-w-[48rem]">

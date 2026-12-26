@@ -14,12 +14,12 @@ export default function Faq() {
             What LeadFlow does, what it costs, and what it doesn't do yet.
           </p>
         </div>
-        <div className="border-t border-[rgba(13,18,16,0.12)]">
+        <div className="border-t border-[rgba(9,9,11,0.12)]">
           {FAQ.map((f, i) => (
-            <details key={f.q} className="faq group border-b border-[rgba(13,18,16,0.12)]" open={i === 0}>
+            <details key={f.q} className="faq group border-b border-[rgba(9,9,11,0.12)]" open={i === 0}>
               <summary className="flex items-center justify-between gap-6 py-5 sm:py-6 text-[1.08rem] sm:text-[1.18rem] font-medium tracking-[-0.02em]">
                 <h3>{f.q}</h3>
-                <span className="faq-icon grid place-items-center w-8 h-8 shrink-0 rounded-full border border-[rgba(13,18,16,0.16)]" aria-hidden="true">
+                <span className="faq-icon grid place-items-center w-8 h-8 shrink-0 rounded-full border border-[rgba(9,9,11,0.16)]" aria-hidden="true">
                   <svg viewBox="0 0 16 16" className="w-3.5 h-3.5"><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
                 </span>
               </summary>

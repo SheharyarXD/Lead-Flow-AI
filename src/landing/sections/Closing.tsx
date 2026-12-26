@@ -6,7 +6,7 @@ export function FinalCta() {
   return (
     <section id="contact" className="relative bg-[var(--ink)] overflow-hidden" aria-labelledby="cta-title">
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute left-1/2 bottom-[-55%] -translate-x-1/2 w-[160%] h-[110%] rounded-[100%] bg-[radial-gradient(closest-side,rgba(61,220,106,0.28),transparent)] blur-2xl" />
+        <div className="absolute left-1/2 bottom-[-55%] -translate-x-1/2 w-[160%] h-[110%] rounded-[100%] bg-[radial-gradient(closest-side,rgba(99,102,241,0.28),transparent)] blur-2xl" />
         <div className="absolute inset-0 hairline-grid [mask-image:radial-gradient(ellipse_at_50%_100%,#000,transparent_60%)]" />
       </div>
       <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 pt-28 lg:pt-40 pb-20 text-center">

@@ -1,17 +1,15 @@
+import { PhoneCall } from "lucide-react";
 import { useRef, type ReactNode, type AnchorHTMLAttributes, type ImgHTMLAttributes } from "react";
 import { Link } from "react-router";
 import { useMagnetic, scrollToHash } from "./motion";
 import { SHOTS } from "./content";
 
 export function LogoMark({ className = "w-7 h-7" }: { className?: string }) {
-  // A core with one incoming stream: the product idea in a glyph.
+  // Same mark as the app's sidebar: a phone-call glyph on LeadFlow indigo.
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <circle cx="19" cy="16" r="7.2" fill="none" stroke="currentColor" strokeWidth="2.2" />
-      <circle cx="19" cy="16" r="2.6" fill="#8cff5a" />
-      <path d="M2.5 9.5c5.5 0 7.5 6.5 12.8 6.5" fill="none" stroke="#8cff5a" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M2.5 22.5c3.4 0 5.2-2.2 7.4-3.9" fill="none" stroke="currentColor" strokeOpacity=".45" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
+    <span className={`inline-grid place-items-center shrink-0 rounded-[28%] bg-[#4f46e5] text-white shadow-[0_2px_10px_rgba(79,70,229,0.45)] ${className}`} aria-hidden="true">
+      <PhoneCall className="w-[58%] h-[58%]" strokeWidth={2.5} />
+    </span>
   );
 }
 

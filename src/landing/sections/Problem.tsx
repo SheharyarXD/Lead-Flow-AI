@@ -16,8 +16,8 @@ const LAYOUT_SM = [
 function Icon({ ch }: { ch: Fragment["ch"] }) {
   const common = "w-7 h-7 rounded-md grid place-items-center shrink-0";
   const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  if (ch === "sms") return <span className={`${common} bg-[rgba(140,255,90,0.12)] text-[var(--signal)]`}><svg viewBox="0 0 16 16" className="w-3.5 h-3.5" {...stroke}><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" /></svg></span>;
-  if (ch === "email") return <span className={`${common} bg-[rgba(200,255,224,0.1)] text-[#c8ffe0]`}><svg viewBox="0 0 16 16" className="w-3.5 h-3.5" {...stroke}><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg></span>;
+  if (ch === "sms") return <span className={`${common} bg-[rgba(129,140,248,0.12)] text-[var(--signal)]`}><svg viewBox="0 0 16 16" className="w-3.5 h-3.5" {...stroke}><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" /></svg></span>;
+  if (ch === "email") return <span className={`${common} bg-[rgba(199,210,254,0.1)] text-[#c7d2fe]`}><svg viewBox="0 0 16 16" className="w-3.5 h-3.5" {...stroke}><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg></span>;
   if (ch === "call") return <span className={`${common} bg-[rgba(255,120,100,0.12)] text-[#ff8a7a]`}><svg viewBox="0 0 16 16" className="w-3.5 h-3.5" {...stroke}><path d="M5.5 2.5 4 2.5C3 2.5 2.5 3.2 2.6 4c.6 5 4.4 8.8 9.4 9.4.8.1 1.5-.4 1.5-1.4v-1.5l-2.6-1-1.3 1.3a7 7 0 0 1-3.4-3.4L7.5 6.1z" /></svg></span>;
   if (ch === "voicemail") return <span className={`${common} bg-[rgba(255,181,71,0.12)] text-[var(--amber)]`}><svg viewBox="0 0 16 16" className="w-3.5 h-3.5" {...stroke}><circle cx="4.5" cy="9" r="2.5" /><circle cx="11.5" cy="9" r="2.5" /><path d="M4.5 11.5h7" /></svg></span>;
   return <span className={`${common} bg-white/5 text-[var(--fog-2)]`}><svg viewBox="0 0 16 16" className="w-3.5 h-3.5" {...stroke}><path d="M3 2.5h10v8l-3 3H3z" /><path d="M10 13.5v-3h3" /></svg></span>;
@@ -101,7 +101,7 @@ export default function Problem() {
             {/* Where the fragments end up (desktop scroll scene only). */}
             <div className="absolute left-1/2 top-[62%] hidden lg:block">
               <div className="converge-core relative opacity-0" style={{ transformOrigin: "0 0" }}>
-                <span className="converge-dot absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-[4.5rem] h-[4.5rem] rounded-full border border-[rgba(140,255,90,0.4)] bg-[rgba(140,255,90,0.08)] shadow-[0_0_70px_-6px_rgba(140,255,90,0.55)]">
+                <span className="converge-dot absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-[4.5rem] h-[4.5rem] rounded-full border border-[rgba(129,140,248,0.4)] bg-[rgba(129,140,248,0.08)] shadow-[0_0_70px_-6px_rgba(129,140,248,0.55)]">
                   <LogoMark className="w-9 h-9 text-[var(--snow)]" />
                 </span>
                 <span className="absolute left-0 bottom-[3rem] -translate-x-1/2 eyebrow !text-[0.68rem] text-[var(--signal)] whitespace-nowrap">One shared workspace</span>

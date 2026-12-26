@@ -76,7 +76,7 @@ export default function ConversationDemo() {
                 role="radio"
                 aria-checked={i === sIdx}
                 onClick={() => choose(i)}
-                className={`h-10 px-4 rounded-full text-[0.88rem] font-medium border transition-colors ${i === sIdx ? "bg-[var(--paper-ink)] text-[var(--paper)] border-[var(--paper-ink)]" : "border-[rgba(13,18,16,0.16)] text-[var(--paper-ink)] hover:border-[rgba(13,18,16,0.4)]"}`}
+                className={`h-10 px-4 rounded-full text-[0.88rem] font-medium border transition-colors ${i === sIdx ? "bg-[var(--paper-ink)] text-[var(--paper)] border-[var(--paper-ink)]" : "border-[rgba(9,9,11,0.16)] text-[var(--paper-ink)] hover:border-[rgba(9,9,11,0.4)]"}`}
               >
                 {sc.label}
               </button>
@@ -88,7 +88,7 @@ export default function ConversationDemo() {
               const state = i < step - 1 ? "done" : i === step - 1 ? "active" : "pending";
               return (
                 <li key={st.key} className={`relative grid grid-cols-[2rem_1fr] gap-x-3 py-3 transition-opacity duration-500 ${state === "pending" ? "opacity-45" : "opacity-100"}`}>
-                  <span className={`mt-0.5 grid place-items-center w-7 h-7 rounded-full border text-[0.7rem] font-mono transition-colors duration-500 ${state === "pending" ? "border-[rgba(13,18,16,0.2)] text-[var(--paper-fog)]" : "border-[var(--signal-deep)] bg-[var(--signal-deep)] text-white"}`} aria-hidden="true">
+                  <span className={`mt-0.5 grid place-items-center w-7 h-7 rounded-full border text-[0.7rem] font-mono transition-colors duration-500 ${state === "pending" ? "border-[rgba(9,9,11,0.2)] text-[var(--paper-fog)]" : "border-[var(--signal-deep)] bg-[var(--signal-deep)] text-white"}`} aria-hidden="true">
                     {i + 1}
                   </span>
                   <div>
@@ -110,7 +110,7 @@ export default function ConversationDemo() {
         </div>
 
         {/* Stage */}
-        <div ref={stageRef} className="relative rounded-[28px] bg-[var(--ink)] text-[var(--snow)] p-4 sm:p-6 lg:p-8 overflow-hidden shadow-[0_40px_100px_-40px_rgba(13,18,16,0.6)]">
+        <div ref={stageRef} className="relative rounded-[28px] bg-[var(--ink)] text-[var(--snow)] p-4 sm:p-6 lg:p-8 overflow-hidden shadow-[0_40px_100px_-40px_rgba(9,9,11,0.6)]">
           <div className="absolute inset-0 pointer-events-none hairline-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]" aria-hidden="true" />
           <div className="relative flex items-center justify-between gap-3 mb-5">
             <span className="eyebrow !text-[0.62rem] text-[var(--fog)]">Illustrative demo · fictional customer</span>
@@ -121,17 +121,17 @@ export default function ConversationDemo() {
 
           <div className="relative grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] gap-5 lg:gap-7 items-start">
             {/* Customer's phone */}
-            <div className="mx-auto w-full max-w-[17rem] rounded-[2.2rem] border border-[var(--line-2)] bg-[#0d1210] p-2.5 shadow-2xl" aria-label="Customer's phone">
+            <div className="mx-auto w-full max-w-[17rem] rounded-[2.2rem] border border-[var(--line-2)] bg-[#111113] p-2.5 shadow-2xl" aria-label="Customer's phone">
               <div className="rounded-[1.75rem] bg-[#f6f6f4] text-[#101413] min-h-[17rem] md:min-h-[25rem] flex flex-col overflow-hidden">
                 <div className="px-4 pt-4 pb-3 text-center border-b border-black/5">
-                  <div className="mx-auto w-9 h-9 rounded-full bg-[#dfe7e2] grid place-items-center text-[0.7rem] font-semibold">SL</div>
+                  <div className="mx-auto w-9 h-9 rounded-full bg-[#e0e7ff] grid place-items-center text-[0.7rem] font-semibold">SL</div>
                   <p className="mt-1.5 text-[0.75rem] font-semibold">Sparrow Lane Cleaning</p>
                   <p className="text-[0.62rem] text-black/45">Text message · (614) 555-0142</p>
                 </div>
                 <div className="flex-1 p-3 space-y-2 text-[0.8rem] leading-snug">
                   <AnimatePresence mode="popLayout" initial={false}>
                     {step >= 1 && (
-                      <m.div key={`q-${s.id}`} {...card} className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#1d7a43] text-white px-3 py-2">
+                      <m.div key={`q-${s.id}`} {...card} className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#4f46e5] text-white px-3 py-2">
                         {s.question}
                       </m.div>
                     )}

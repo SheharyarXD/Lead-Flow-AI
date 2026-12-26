@@ -1,9 +1,10 @@
 // Post-build step: prerender the public landing page so "/" is served as complete HTML
-// (readable by crawlers and link previews, painted before JavaScript runs), and write a
-// separate empty app shell for every other route.
+// (readable by crawlers and link previews, painted before JavaScript runs).
 //
-//   dist/public/index.html → landing page markup + preloads (served for "/")
-//   dist/public/app.html   → original SPA shell, noindex (served for /login, /dashboard, …)
+// The server is unchanged: it serves this same index.html for "/" and, as its SPA fallback, for
+// every app route. A small inline script in <head> therefore tells the two apart: on app routes it
+// hides the landing markup (the app replaces it when it mounts) and marks the page noindex; only
+// on "/" does it preload the landing chunk, font and hero image.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -20,13 +21,6 @@ const END = "<!--/landing-head-->";
 if (!template.includes(START) || !template.includes(END) || !template.includes('<div id="root"></div>')) {
   throw new Error("prerender: index.html is missing the landing-head markers or the root element");
 }
-
-// 1) App shell: same assets, landing-only head removed, not indexable.
-const shell = template.replace(
-  new RegExp(`${START}[\\s\\S]*?${END}`),
-  '<meta name="robots" content="noindex, nofollow" />',
-);
-fs.writeFileSync(path.join(pub, "app.html"), shell);
 
 // 2) Render the landing page.
 const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
@@ -51,10 +45,16 @@ visit(entryKey, true);
 const mainEntry = Object.values(manifest).find((c) => c.isEntry);
 if (mainEntry) js.delete(mainEntry.file);
 
+const preloads = [
+  ...[...js].map((f) => ({ rel: "modulepreload", crossorigin: "", href: `/${f}` })),
+  { rel: "preload", href: "/landing/fonts/geist-latin-wght-normal.woff2", as: "font", type: "font/woff2", crossorigin: "" },
+  { rel: "preload", href: "/landing/core-poster.webp", as: "image", type: "image/webp", fetchpriority: "high" },
+];
+const routeScript = `(function(){var d=document,h=d.head;if(location.pathname!=="/"){d.documentElement.setAttribute("data-app","");var m=d.createElement("meta");m.name="robots";m.content="noindex, nofollow";h.appendChild(m);return}${JSON.stringify(preloads)}.forEach(function(a){var l=d.createElement("link");for(var k in a)l.setAttribute(k,a[k]);h.appendChild(l)})})();`;
 const head = [
-  "<style>html,body{background:#060807}</style>",
+  `<script>${routeScript}</script>`,
+  "<style>html:not([data-app]),html:not([data-app]) body{background:#09090b}html[data-app] #root>*{display:none!important}</style>",
   ...[...css].map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`),
-  ...[...js].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`),
 ].join("\n    ");
 
 let html = template
@@ -69,4 +69,4 @@ fs.rmSync(path.join(pub, ".vite"), { recursive: true, force: true });
 fs.rmSync(ssrDir, { recursive: true, force: true });
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
-console.log(`prerender: index.html ${kb(html.length)} (landing), app.html ${kb(shell.length)} (app shell), ${css.size} css + ${js.size} js preloads`);
+console.log(`prerender: index.html ${kb(html.length)} (landing + app routes), ${css.size} css, ${js.size} js preloads on "/" only`);

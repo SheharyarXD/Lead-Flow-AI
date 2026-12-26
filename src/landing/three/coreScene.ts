@@ -19,8 +19,8 @@ export type CoreSceneApi = {
   dispose: () => void;
 };
 
-const GREEN = new Color("#8cff5a");
-const MINT = new Color("#c8ffe0");
+const GREEN = new Color("#818cf8"); // LeadFlow indigo (name kept from the first palette)
+const MINT = new Color("#c7d2fe");
 const AMBER = new Color("#ffb547");
 
 // Ashima simplex noise (MIT), trimmed.
@@ -136,15 +136,15 @@ export function createCoreScene(canvas: HTMLCanvasElement, opts: CoreSceneOption
         float edge = smoothstep(uCut - 0.07, uCut, cut);
         float halo = smoothstep(uCut - 0.38, uCut, cut);
         float front = gl_FrontFacing ? 1.0 : 0.0;
-        vec3 col = vec3(0.008, 0.011, 0.010) + diff * vec3(0.03, 0.036, 0.034);
-        col += env * vec3(0.62, 0.7, 0.66) * front;
-        col += spec * vec3(0.95, 1.0, 0.96) * (0.12 + 0.88 * front);
+        vec3 col = vec3(0.009, 0.009, 0.012) + diff * vec3(0.032, 0.032, 0.038);
+        col += env * vec3(0.64, 0.65, 0.72) * front;
+        col += spec * vec3(0.96, 0.96, 1.0) * (0.12 + 0.88 * front);
         col += fres * uGreen * (0.16 * front + 0.04);
         // Inside of the shell picks up a faint green from the core.
         col += (1.0 - front) * uGreen * 0.05;
         col += halo * uGreen * 0.12 * front;
         col += groove * uGreen * 0.45 * front;
-        col += edge * mix(uGreen, vec3(0.85, 1.0, 0.8), 0.35) * (1.4 + uFlash * 0.9) * (0.4 + 0.6 * front);
+        col += edge * mix(uGreen, vec3(0.86, 0.87, 1.0), 0.35) * (1.4 + uFlash * 0.9) * (0.4 + 0.6 * front);
         gl_FragColor = vec4(col, 1.0);
       }`,
   }));
@@ -192,7 +192,7 @@ export function createCoreScene(canvas: HTMLCanvasElement, opts: CoreSceneOption
     uniforms: { uTime: { value: 0 }, uColor: { value: GREEN.clone() }, uFlash: { value: 0 } },
     vertexShader: /* glsl */ `attribute float aPhase; varying float vPhase; void main(){ vPhase=aPhase; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
     fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uColor; uniform float uFlash; varying float vPhase;
-      void main(){ float pulse = 0.5 + 0.5*sin(uTime*1.6 - vPhase*12.0); gl_FragColor = vec4(mix(uColor, vec3(0.9,1.0,0.92), pulse*0.35), 0.28 + pulse*0.6 + uFlash*0.3); }`,
+      void main(){ float pulse = 0.5 + 0.5*sin(uTime*1.6 - vPhase*12.0); gl_FragColor = vec4(mix(uColor, vec3(0.92,0.93,1.0), pulse*0.35), 0.28 + pulse*0.6 + uFlash*0.3); }`,
   }));
   core.add(new LineSegments(netGeo, netMat));
 
