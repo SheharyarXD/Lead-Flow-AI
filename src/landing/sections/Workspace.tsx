@@ -56,6 +56,7 @@ export default function Workspace() {
           {/* Module list */}
           <div
             role="tablist"
+            data-tilt-in="left"
             aria-label="LeadFlow modules"
             aria-orientation="vertical"
             className="no-scrollbar flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible -mx-5 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 snap-x"
@@ -87,7 +88,7 @@ export default function Workspace() {
 
           {/* Screen + description */}
           <div className="min-w-0">
-            <div className="[perspective:1600px]" onPointerMove={onMove} onPointerLeave={onLeave}>
+            <div data-tilt-in="up" className="[perspective:1600px]" onPointerMove={onMove} onPointerLeave={onLeave}>
               <m.div style={{ rotateX: rx, rotateY: ry }} className="shot-frame">
                 <BrowserBar path={PATHS[mod.id]} />
                 <div className="relative aspect-[2400/1672] bg-[#fcfcfd]">

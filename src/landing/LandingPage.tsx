@@ -50,6 +50,33 @@ export default function LandingPage() {
     return () => { mm.revert(); window.removeEventListener("load", refresh); };
   }, []);
 
+  // 3D scroll entrances, the product reveal's move applied wherever data-tilt-in is set:
+  // up (stands up from lying flat), left / right (swings in from the side). Scrubbed, so it
+  // follows the scroll in both directions; lighter on small screens; off with reduced motion.
+  useIsoLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const { gsap } = motion();
+    const FROM: Record<string, gsap.TweenVars> = {
+      up: { rotateX: 32, rotateY: 0, x: 0, y: 90, scale: 0.88, transformOrigin: "50% 100%" },
+      left: { rotateX: 6, rotateY: 28, x: -80, y: 0, scale: 0.9, transformOrigin: "0% 50%" },
+      right: { rotateX: 6, rotateY: -28, x: 80, y: 0, scale: 0.9, transformOrigin: "100% 50%" },
+    };
+    const mm = gsap.matchMedia();
+    mm.add({ wide: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)", narrow: "(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)" }, (ctx) => {
+      const k = ctx.conditions?.wide ? 1 : 0.45;
+      gsap.utils.toArray<HTMLElement>("[data-tilt-in]", el).forEach((t) => {
+        const f = FROM[t.dataset.tiltIn ?? "up"] ?? FROM.up;
+        gsap.fromTo(
+          t,
+          { rotateX: Number(f.rotateX) * k, rotateY: Number(f.rotateY) * k, x: Number(f.x) * k, y: Number(f.y) * k, scale: 1 - (1 - Number(f.scale)) * k, opacity: 0.3, transformOrigin: f.transformOrigin, transformPerspective: 1400 },
+          { rotateX: 0, rotateY: 0, x: 0, y: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: t, start: "top 96%", end: "top 42%", scrub: 0.6 } },
+        );
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
   // Honour a hash on first load (e.g. /#pricing) once the layout, pins included, is ready.
   useEffect(() => {
     if (!location.hash) return;

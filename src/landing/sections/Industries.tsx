@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { Eyebrow } from "../components";
+import { Eyebrow, TiltCard } from "../components";
 import { INDUSTRIES, type Industry } from "../content";
 
 function Glyph({ kind, className = "" }: { kind: Industry["glyph"]; className?: string }) {
@@ -70,20 +70,22 @@ export default function Industries() {
           ))}
         </div>
 
-        <div className="mt-8 relative min-h-[30rem]">
+        <div data-tilt-in="up" className="mt-8 relative min-h-[30rem]">
           <AnimatePresence mode="wait" initial={false}>
             <m.div
               key={ind.id}
               id={`ind-panel-${ind.id}`}
               role="tabpanel"
               aria-labelledby={`ind-tab-${ind.id}`}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } }}
-              exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
+              initial={{ opacity: 0, y: 28, rotateX: -16 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }}
+              exit={{ opacity: 0, y: -12, rotateX: 10, transition: { duration: 0.22 } }}
+              style={{ transformPerspective: 1400, transformOrigin: "50% 0%" }}
               className="grid lg:grid-cols-[1.05fr_1fr] gap-4 lg:gap-5"
             >
               {/* Scenario card */}
-              <div className="relative overflow-hidden rounded-[24px] bg-[var(--ink)] text-[var(--snow)] p-6 sm:p-8 min-h-[22rem] flex flex-col">
+              <TiltCard max={5} className="rounded-[24px]">
+              <div className="relative h-full overflow-hidden rounded-[24px] bg-[var(--ink)] text-[var(--snow)] p-6 sm:p-8 min-h-[22rem] flex flex-col">
                 <Glyph kind={ind.glyph} className="absolute -right-8 -bottom-10 w-[22rem] h-[22rem] text-[var(--signal)] opacity-[0.13]" />
                 <span className="eyebrow !text-[0.64rem] text-[var(--fog)]">Example · {ind.business}</span>
                 <div className="mt-auto pt-10 max-w-[30rem]">
@@ -96,8 +98,11 @@ export default function Industries() {
                 </div>
               </div>
 
+              </TiltCard>
+
               {/* How LeadFlow helps */}
-              <div className="rounded-[24px] bg-white border border-[rgba(9,9,11,0.08)] p-6 sm:p-8 flex flex-col">
+              <TiltCard max={5} className="rounded-[24px]" glare="rgba(79,70,229,0.08)">
+              <div className="h-full rounded-[24px] bg-white border border-[rgba(9,9,11,0.08)] p-6 sm:p-8 flex flex-col">
                 <h3 className="text-[1.2rem] font-medium tracking-[-0.02em]">How LeadFlow handles it</h3>
                 <ol className="mt-5 space-y-4">
                   {ind.steps.map((st, n) => (
@@ -118,6 +123,7 @@ export default function Industries() {
                   </div>
                 </div>
               </div>
+              </TiltCard>
             </m.div>
           </AnimatePresence>
         </div>

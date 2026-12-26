@@ -23,7 +23,7 @@ export function FinalCta() {
           <Link to={LOGIN_URL} className="btn-ghost w-full sm:w-auto">Sign in</Link>
         </div>
 
-        <div className="mt-20 lg:mt-24 mx-auto max-w-[56rem] grid sm:grid-cols-2 gap-3 text-left">
+        <div data-tilt-in="up" className="mt-20 lg:mt-24 mx-auto max-w-[56rem] grid sm:grid-cols-2 gap-3 text-left">
           <div className="rounded-2xl border border-[var(--line)] bg-white/[0.02] p-6">
             <p className="eyebrow !text-[0.62rem] text-[var(--fog)]">Contact</p>
             {CONTACT_EMAIL ? (

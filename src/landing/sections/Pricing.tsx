@@ -1,4 +1,4 @@
-import { Arrow, Check, Eyebrow, TrialButton } from "../components";
+import { Arrow, Check, Eyebrow, TiltCard, TrialButton } from "../components";
 import { PLAN, REGISTER_URL } from "../config";
 import { PRICING_INCLUDES } from "../content";
 
@@ -24,7 +24,7 @@ export default function Pricing() {
           <p className="mt-5 text-[1.05rem] text-[var(--fog-2)] leading-relaxed max-w-[34rem]">
             No tiers to compare and no features held back. Every account gets the full product.
           </p>
-          <ol className="mt-10 space-y-6">
+          <ol data-tilt-in="left" className="mt-10 space-y-6">
             {TRIAL_STEPS.map((s, i) => (
               <li key={s.t} className="grid grid-cols-[2.25rem_1fr] gap-3">
                 <span className="grid place-items-center w-8 h-8 rounded-full border border-[var(--line-2)] font-mono text-[0.72rem] text-[var(--signal)]" aria-hidden="true">{i + 1}</span>
@@ -37,9 +37,10 @@ export default function Pricing() {
           </ol>
         </div>
 
-        <div className="relative">
+        <div data-tilt-in="right" className="relative">
+          <TiltCard max={6} className="rounded-[30px]" glare="rgba(129,140,248,0.2)">
           <div className="absolute -inset-px rounded-[30px] bg-gradient-to-b from-[rgba(129,140,248,0.55)] via-[rgba(129,140,248,0.08)] to-[rgba(255,255,255,0.06)]" aria-hidden="true" />
-          <div className="relative rounded-[29px] bg-[linear-gradient(180deg,#0f1512,#090c0b)] p-7 sm:p-10">
+          <div className="relative rounded-[29px] bg-[linear-gradient(180deg,#131318,#09090b)] p-7 sm:p-10">
             <div className="flex items-center justify-between gap-4">
               <h3 className="text-[1.35rem] font-medium tracking-[-0.03em]">{PLAN.name}</h3>
               <span className="rounded-full bg-[rgba(129,140,248,0.12)] text-[var(--signal)] text-[0.74rem] font-medium px-3 py-1">First {PLAN.trialDays} days free</span>
@@ -83,6 +84,7 @@ export default function Pricing() {
               </p>
             </div>
           </div>
+          </TiltCard>
         </div>
       </div>
     </section>

@@ -1,7 +1,8 @@
 import { PhoneCall } from "lucide-react";
-import { useRef, type ReactNode, type AnchorHTMLAttributes, type ImgHTMLAttributes } from "react";
+import { useRef, type ReactNode, type AnchorHTMLAttributes, type ImgHTMLAttributes, type PointerEvent } from "react";
+import { m, useMotionTemplate, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Link } from "react-router";
-import { useMagnetic, scrollToHash } from "./motion";
+import { useMagnetic, scrollToHash, prefersReducedMotion } from "./motion";
 import { SHOTS } from "./content";
 
 export function LogoMark({ className = "w-7 h-7" }: { className?: string }) {
@@ -33,6 +34,30 @@ export function Arrow({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 /** Primary call to action into the real registration flow, with a magnetic pull on desktop. */
+// Leans toward the pointer in 3D with a soft light that follows the cursor (mouse only, and never
+// with reduced motion). Touch and keyboard users get the card at rest.
+export function TiltCard({ children, className = "", max = 7, glare = "rgba(129,140,248,0.16)" }: { children: ReactNode; className?: string; max?: number; glare?: string }) {
+  const px = useMotionValue(0.5), py = useMotionValue(0.5), lit = useMotionValue(0);
+  const spring = { stiffness: 160, damping: 18, mass: 0.6 };
+  const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), spring);
+  const rotateY = useSpring(useTransform(px, [0, 1], [-max, max]), spring);
+  const gx = useTransform(px, (v) => `${v * 100}%`), gy = useTransform(py, (v) => `${v * 100}%`);
+  const opacity = useSpring(lit, { stiffness: 200, damping: 30 });
+  const background = useMotionTemplate`radial-gradient(520px circle at ${gx} ${gy}, ${glare}, transparent 45%)`;
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width); py.set((e.clientY - r.top) / r.height); lit.set(1);
+  };
+  const leave = () => { px.set(0.5); py.set(0.5); lit.set(0); };
+  return (
+    <m.div onPointerMove={move} onPointerLeave={leave} style={{ rotateX, rotateY, transformPerspective: 1200 }} className={`relative ${className}`}>
+      {children}
+      <m.div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 rounded-[inherit]" style={{ background, opacity }} />
+    </m.div>
+  );
+}
+
 export function TrialButton({ to, children, className = "", ...rest }: { to: string; children: ReactNode; className?: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   const ref = useRef<HTMLAnchorElement>(null);
   useMagnetic(ref);

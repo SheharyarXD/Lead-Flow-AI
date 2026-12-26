@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { Eyebrow } from "../components";
+import { Eyebrow, TiltCard } from "../components";
 import { DEMO_SCENARIOS, DEMO_STEPS } from "../content";
 import { prefersReducedMotion } from "../motion";
 
@@ -110,7 +110,8 @@ export default function ConversationDemo() {
         </div>
 
         {/* Stage */}
-        <div ref={stageRef} className="relative rounded-[28px] bg-[var(--ink)] text-[var(--snow)] p-4 sm:p-6 lg:p-8 overflow-hidden shadow-[0_40px_100px_-40px_rgba(9,9,11,0.6)]">
+        <TiltCard max={4} className="rounded-[28px] self-start">
+        <div ref={stageRef} data-tilt-in="right" className="relative rounded-[28px] bg-[var(--ink)] text-[var(--snow)] p-4 sm:p-6 lg:p-8 overflow-hidden shadow-[0_40px_100px_-40px_rgba(9,9,11,0.6)]">
           <div className="absolute inset-0 pointer-events-none hairline-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]" aria-hidden="true" />
           <div className="relative flex items-center justify-between gap-3 mb-5">
             <span className="eyebrow !text-[0.62rem] text-[var(--fog)]">Illustrative demo · fictional customer</span>
@@ -212,6 +213,7 @@ export default function ConversationDemo() {
             </div>
           </div>
         </div>
+        </TiltCard>
       </div>
     </section>
   );
