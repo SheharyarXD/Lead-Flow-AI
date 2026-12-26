@@ -3,6 +3,7 @@ import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { SplitText } from "gsap/SplitText";
 import "./landing.css";
 import { motion, useIsoLayoutEffect, useSmoothScroll } from "./motion";
+import BladeCursor from "./BladeCursor";
 import Nav from "./sections/Nav";
 import Hero from "./sections/Hero";
 import Problem from "./sections/Problem";
@@ -88,6 +89,7 @@ export default function LandingPage() {
     <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation} strict>
       <div ref={root} className="lf min-h-screen">
         <a href="#main" className="skip-link">Skip to content</a>
+        <BladeCursor />
         <Nav />
         <main id="main">
           <Hero />
