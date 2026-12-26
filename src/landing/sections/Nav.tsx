@@ -9,6 +9,8 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [overPaper, setOverPaper] = useState(false);
   const [open, setOpen] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const progress = useRef<SVGCircleElement>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -18,6 +20,11 @@ export default function Nav() {
     const update = () => {
       raf = 0;
       setScrolled(window.scrollY > 24);
+      setPastHero(window.scrollY >= window.innerHeight - 64);
+      if (progress.current) {
+        const range = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progress.current.style.strokeDashoffset = String(100 - 100 * Math.min(1, Math.max(0, window.scrollY / range)));
+      }
       let paper = false;
       for (const s of document.querySelectorAll<HTMLElement>(".lf .paper")) {
         const r = s.getBoundingClientRect();
@@ -43,6 +50,7 @@ export default function Nav() {
   }, [open]);
 
   return (
+    <>
     <header
       data-tone={light ? "light" : "dark"}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,color] duration-500 border-b ${
@@ -98,5 +106,20 @@ export default function Nav() {
         </nav>
       </div>
     </header>
+    <HashLink
+      href="#top"
+      aria-label="Back to top"
+      className="back-to-top"
+      data-visible={pastHero && !open}
+      tabIndex={pastHero && !open ? 0 : -1}
+    >
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke="#ffffff38" />
+        <circle ref={progress} cx="24" cy="24" r="22" pathLength="100" strokeDasharray="100"
+          strokeWidth="2.5" stroke="#a99bff" strokeLinecap="round" transform="rotate(-90 24 24)" />
+        <path d="M24 33V15M16 23l8-8 8 8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </HashLink>
+    </>
   );
 }

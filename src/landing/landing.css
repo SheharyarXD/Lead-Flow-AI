@@ -258,3 +258,33 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .lf.star-active, .lf.star-active * { cursor: none !important; }
 }
+
+.lf .back-to-top {
+  position: fixed;
+  z-index: 40;
+  right: max(clamp(12px, 2vw, 32px), env(safe-area-inset-right));
+  bottom: calc(clamp(16px, 2vw, 32px) + env(safe-area-inset-bottom));
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #17142b;
+  color: white;
+  box-shadow: 0 4px 20px #10082640, 0 0 16px #7560ff38;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+}
+.lf .back-to-top[data-visible="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.lf .back-to-top:is(:hover, :focus-visible) {
+  background: var(--signal-deep);
+  box-shadow: 0 0 22px #8167ff80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lf .back-to-top { transition: opacity 180ms, visibility 180ms, transform 220ms, background 180ms, box-shadow 180ms; }
+  .lf .back-to-top path { transition: transform 180ms; }
+  .lf .back-to-top:hover path { transform: translateY(-2px); }
+}
