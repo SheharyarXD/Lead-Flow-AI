@@ -5,13 +5,13 @@ const lifetime = 190;
 
 // Draw a tapered ribbon through the recent pointer samples. The cursor itself
 // follows the event directly so the tip always coincides with the click target.
-export default function BladeCursor() {
+export default function StarCursor() {
   const overlay = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const layer = overlay.current!;
     const root = layer.closest(".lf")!;
-    const blade = layer.querySelector<SVGSVGElement>(".blade-tip")!;
+    const star = layer.querySelector<SVGSVGElement>(".star-tip")!;
     const ribbon = layer.querySelector("path[data-ribbon]")!;
     const edge = layer.querySelector("path[data-edge]")!;
     const enabled = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
@@ -51,7 +51,7 @@ export default function BladeCursor() {
       frame = 0;
       points.length = 0;
       layer.hidden = true;
-      root.classList.remove("blade-active");
+      root.classList.remove("star-active");
       ribbon.removeAttribute("d");
       edge.removeAttribute("d");
     }
@@ -62,11 +62,10 @@ export default function BladeCursor() {
         return;
       }
       const x = e.clientX, y = e.clientY, time = performance.now();
-      blade.style.transform = `translate3d(${x - 4}px,${y - 4}px,0)`;
-      blade.classList.toggle("blade-hover", !!e.target.closest("a,button,summary"));
+      star.style.transform = `translate3d(${x - 24}px,${y - 24}px,0)`;
       if (layer.hidden) {
         layer.hidden = false;
-        root.classList.add("blade-active");
+        root.classList.add("star-active");
       }
       const last = points[points.length - 1];
       if (last && time - last.time > lifetime) points.length = 0;
@@ -96,20 +95,23 @@ export default function BladeCursor() {
   }, []);
 
   return (
-    <div ref={overlay} hidden aria-hidden="true" className="blade-overlay">
+    <div ref={overlay} hidden aria-hidden="true" className="star-overlay">
       <svg width="100%" height="100%">
         <g strokeLinejoin="round">
           <path data-ribbon="" fill="#160a29" stroke="#9b54ff" strokeWidth="2" />
           <path data-edge="" fill="none" stroke="#f0dfff" strokeWidth="1.4" />
         </g>
       </svg>
-      <svg className="blade-tip" width="36" height="38" viewBox="0 0 36 38">
-        <path d="M4 4 Q9 20 19 25 L24 20 Q17 11 4 4Z" fill="#10091e" stroke="#ceadff" strokeWidth="1.4" />
-        <path d="M4 4 Q11 19 19 24 L21 22Z" fill="#9145ff" />
-        <path d="M4 4 Q12 15 23 20" fill="none" stroke="#faf5ff" strokeWidth="1.2" />
-        <path d="M21 23 L29 31" stroke="#10091e" strokeWidth="5" />
-        <path d="M16 27 L26 17 M22 24 L29 31" stroke="#b77aff" strokeWidth="2.2" strokeLinecap="round" />
-        <circle cx="29" cy="31" r="2.7" fill="#12091f" stroke="#e1c8ff" strokeWidth="1.4" />
+      <svg className="star-tip" width="48" height="48" viewBox="0 0 48 48">
+        <g className="star-orbit" fill="none">
+          <circle cx="24" cy="24" r="17" stroke="#250841" strokeWidth="2" opacity=".65" />
+          <circle cx="24" cy="24" r="17" stroke="#c08aff" strokeWidth="1.3" />
+          <circle cx="24" cy="7" r="2.3" fill="#f6eeff" stroke="#8433ee" />
+          <circle cx="24" cy="41" r="1.7" fill="#f6eeff" stroke="#8433ee" />
+        </g>
+        <path className="star-core" d="M24 13 Q25.5 22.5 35 24 Q25.5 25.5 24 35 Q22.5 25.5 13 24 Q22.5 22.5 24 13Z"
+          fill="#18072d" stroke="#dfbcff" strokeLinejoin="round" strokeWidth="1.5" />
+        <circle cx="24" cy="24" r="2" fill="#fcf8ff" />
       </svg>
     </div>
   );

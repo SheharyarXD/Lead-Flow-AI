@@ -226,21 +226,35 @@
 }
 
 /* The native pointer stays available until the first eligible mouse movement. */
-.lf .blade-overlay {
+.lf .star-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
   overflow: hidden;
 }
-.lf .blade-overlay g { filter: drop-shadow(0 0 4px #8b38ff); }
-.lf .blade-tip {
+.lf .star-overlay > svg:first-child g { filter: drop-shadow(0 0 4px #8b38ff); }
+.lf .star-tip {
   position: absolute;
   left: 0;
   top: 0;
   filter: drop-shadow(0 1px 1px #0d0317) drop-shadow(0 0 3px #8733fa);
 }
-.lf .blade-tip.blade-hover { filter: drop-shadow(0 0 2px #260b44) drop-shadow(0 0 5px #ad65ff) brightness(1.35); }
+.lf .star-orbit, .lf .star-core {
+  transform-origin: center;
+  transform-box: view-box;
+  transition: transform 350ms var(--ease-out), opacity 200ms ease, fill 200ms ease;
+}
+.lf .star-orbit { opacity: 0; transform: scale(0.45) rotate(-90deg); }
+.lf:has(:is(a, button, summary):hover) .star-orbit {
+  opacity: 1;
+  transform: scale(1) rotate(35deg);
+}
+.lf:has(:is(a, button, summary):hover) .star-core {
+  transform: rotate(90deg) scale(0.8);
+  fill: #7c32df;
+}
+.lf:has(:is(a, button, summary):active) .star-orbit { transform: scale(0.7) rotate(75deg); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .lf.blade-active, .lf.blade-active * { cursor: none !important; }
+  .lf.star-active, .lf.star-active * { cursor: none !important; }
 }
