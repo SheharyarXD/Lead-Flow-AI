@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 
 const navItems = [
-  { icon: Home, label: "Home", path: "/" },
+  { icon: Home, label: "Home", path: "/dashboard" },
   { icon: MessageSquare, label: "Conversations", path: "/conversations" },
   { icon: Users, label: "Leads", path: "/leads" },
   { icon: Phone, label: "Calls", path: "/calls" },
@@ -138,7 +138,7 @@ export default function Layout() {
   }
 
   if (organization?.onboardingCompletedAt && location.pathname === "/onboarding") {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   // Paid-surface gate. Stripe is the source of truth: this only reads the

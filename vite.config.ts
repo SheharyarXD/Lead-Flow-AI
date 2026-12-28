@@ -9,7 +9,9 @@ import { inspectAttr } from 'kimi-plugin-inspect-react'
 export default defineConfig({
   plugins: [
     devServer({ entry: "api/boot.ts", exclude: [/^\/(?!api\/).*$/] }),
-    inspectAttr(), react()],
+    // Dev-only source inspector: keep its code-path attributes out of production HTML/JS.
+    { ...inspectAttr(), apply: "serve" as const },
+    react()],
   server: {
     port: 3000,
     allowedHosts: true,
@@ -26,5 +28,7 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, "dist/public"),
     emptyOutDir: true,
+    // Read by scripts/prerender.mjs to preload the landing chunk; removed after prerendering.
+    manifest: true,
   },
 });

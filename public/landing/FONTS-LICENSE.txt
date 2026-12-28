@@ -1,0 +1,4 @@
+Fonts used by the landing page (self-hosted, unmodified latin subsets from @fontsource):
+- Geist and Geist Mono, copyright Vercel, SIL Open Font License 1.1
+- Instrument Serif, copyright The Instrument Serif Project Authors, SIL Open Font License 1.1
+License text: https://openfontlicense.org/open-font-license-official-text/

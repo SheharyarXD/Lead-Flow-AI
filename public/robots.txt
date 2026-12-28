@@ -1,0 +1,19 @@
+# Public marketing page only. The application itself requires sign-in and is not for indexing.
+User-agent: *
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /onboarding
+Disallow: /accept-invite
+Disallow: /leads
+Disallow: /customers
+Disallow: /conversations
+Disallow: /calls
+Disallow: /calendar
+Disallow: /tasks
+Disallow: /reports
+Disallow: /workflows
+Disallow: /settings
+Disallow: /admin
+
+Sitemap: https://www.learnleadflow.com/sitemap.xml

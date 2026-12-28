@@ -14,10 +14,11 @@ export default function Login() {
   const { user, isLoading: isAuthLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || "/";
+  const redirectTo = searchParams.get("redirect") || "/dashboard";
   const utils = trpc.useUtils();
 
-  const [activeTab, setActiveTab] = useState<"login" | "signup">("login");
+  // "Start free trial" links open the Register tab via /login?mode=register
+  const [activeTab, setActiveTab] = useState<"login" | "signup">(searchParams.get("mode") === "register" ? "signup" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
